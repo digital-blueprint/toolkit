@@ -97,6 +97,7 @@ export class DbpPersonSelectElement extends ScopedElementsMixin(DbpBaseElement) 
         return {
             search: searchTerm.trim(),
             sort: 'familyName',
+            includeLocal: 'email',
         };
     }
 
@@ -104,7 +105,7 @@ export class DbpPersonSelectElement extends ScopedElementsMixin(DbpBaseElement) 
         let text = person.givenName ?? '';
 
         if (person.familyName) {
-            text += ` ${person.familyName}`;
+            text += ` ${person.familyName}(${person?.localData?.email})`;
         }
 
         return text;
