@@ -18,3 +18,5 @@ packages/person-select
 
 pnpm-lock.yaml
 coverage/
+
+packages/common/assets/lineicons_5
