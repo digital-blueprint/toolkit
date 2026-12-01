@@ -25,6 +25,10 @@
  * @typedef {{
  *     identifier: string,
  *     shareable: boolean,
+ *     shareOf: string|null,
+ *     resourceClass: string,
+ *     resourceIdentifier: string,
+ *     resourceType: number,
  *     grantedActions: string[],
  *     roleDefinition: RoleDefinition
  * }} RoleGrant
@@ -36,6 +40,13 @@
  *     roleIdentifier: string|null,
  *     shareable: boolean
  * }} RoleGrantSelection
+ */
+
+/**
+ * A role selection with its resolved sharing parent.
+ * @typedef {RoleGrantSelection & {
+ *     shareOf: string|null
+ * }} RoleGrantCreation
  */
 
 /**
@@ -55,6 +66,10 @@
  *     action: string,
  *     grantedActions: string[]
  * }} ResourceActionGrant
+ */
+
+/**
+ * @typedef {{mode: 'independent'} | {mode: 'shared', shareOf: string} | {mode: 'unavailable'}} GrantCreationResult
  */
 
 // Grant holders

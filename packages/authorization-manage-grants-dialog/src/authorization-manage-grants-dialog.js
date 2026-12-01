@@ -74,6 +74,8 @@ import {
  * @typedef {import('./types.js').ResourceActionGrant} ResourceActionGrant
  * @typedef {import('./types.js').FormalizeForm} FormalizeForm
  * @typedef {import('./types.js').FormalizeFormSubmission} FormalizeFormSubmission
+ * @typedef {import('./types.js').GrantCreationResult} GrantCreationResult
+ * @typedef {import('./types.js').RoleGrantCreation} RoleGrantCreation
  */
 
 /** Authorization resource type of a single item. */
@@ -481,13 +483,14 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
 
     /**
      * Save subject roles to the API.
-     * @param {RoleGrantSelection} grantSelection
+     * @param {RoleGrantCreation} grantSelection
      * @param {GrantHolderFields} holderFields
      * @returns {Promise<Response>} response
      */
     async _apiPostResourceActionGrant(grantSelection, holderFields) {
         const roleIdentifier = grantSelection.roleIdentifier;
         const shareable = grantSelection.shareable ?? false;
+        const shareOf = grantSelection.shareOf ?? null;
 
         const payload = {
             resourceClass: this.resourceClassIdentifier,
@@ -495,6 +498,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
             resourceType: this.resourceType,
             role: roleIdentifier,
             shareable: shareable,
+            shareOf: shareOf,
             ...holderFields,
         };
 
@@ -776,8 +780,13 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                             ? toCompactSubject(subject, holder.type)
                             : {identifier: holder.identifier},
                         grants: holder.grants.map((grant) => ({
+                            '@id': grant['@id'],
                             identifier: grant.identifier,
                             shareable: grant.shareable,
+                            shareOf: grant.shareOf,
+                            resourceClass: grant.resourceClass,
+                            resourceIdentifier: grant.resourceIdentifier,
+                            resourceType: grant.resourceType,
                             grantedActions: grant.grantedActions ?? [],
                             roleDefinition: roleDefinitions.get(grant['role']) ?? {
                                 '@id': grant['role'],
@@ -821,6 +830,122 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                 this.grantHoldersLoading = false;
             }
         }
+    }
+
+    /**
+     * Determine if the current user can create a grant for the selected role, and if so, which parent grant should be referenced.
+     *
+     * @param {string|null} selectedRoleIri
+     * @returns {GrantCreationResult}
+     */
+    _resolveGrantCreation(selectedRoleIri) {
+        if (!selectedRoleIri) {
+            return {mode: 'unavailable'};
+        }
+
+        const selectedRole = this.roles.get(selectedRoleIri);
+        if (!selectedRole) {
+            return {mode: 'unavailable'};
+        }
+        const requiredActions = selectedRole.roleActions.map((action) => {
+            return {
+                action: action?.availableResourceClassAction?.action,
+                resourceClass: action?.availableResourceClassAction?.resourceClass,
+                actionType: action?.availableResourceClassAction?.actionType,
+            };
+        });
+        if (requiredActions.length === 0) {
+            return {mode: 'unavailable'};
+        }
+
+        /** @type {RoleGrant[]} */
+        let shareableGrants = [];
+        /** @type {RoleGrant[]} */
+        let independentGrants = [];
+        /** @type {RoleGrant[]} */
+        let exactMatch = [];
+
+        [...this.grantHolders.entries()].forEach(([_, holder]) => {
+            // Check each grant of the holder to see if it has the required actions for the selected role
+            holder.grants.forEach((grant) => {
+                if (grant.grantedActions.includes('create_grants')) {
+                    independentGrants.push(grant);
+                }
+                if (grant.grantedActions.includes('share')) {
+                    // Check if the current role has all the required actions for the selected role
+                    const currentRoleActions =
+                        this.roles.get(grant.roleDefinition['@id'])?.roleActions.map((action) => {
+                            return {
+                                action: action?.availableResourceClassAction?.action,
+                                resourceClass: action?.availableResourceClassAction?.resourceClass,
+                                actionType: action?.availableResourceClassAction?.actionType,
+                            };
+                        }) ?? [];
+                    const coversRequiredActions = requiredActions.every((requiredAction) =>
+                        currentRoleActions.some(
+                            (parentAction) =>
+                                parentAction.resourceClass === requiredAction.resourceClass &&
+                                parentAction.actionType === requiredAction.actionType &&
+                                parentAction.action === requiredAction.action,
+                        ),
+                    );
+                    if (!coversRequiredActions) {
+                        return;
+                    }
+                    // Check  resource class + action type compatibility.
+                    if (
+                        grant.resourceClass !== this.resourceClassIdentifier ||
+                        grant.resourceType !== this.resourceType ||
+                        grant.resourceIdentifier !== this.resourceIdentifier
+                    ) {
+                        return;
+                    }
+
+                    // If we reach this point, it means the current role has all the required actions
+                    shareableGrants.push(grant);
+
+                    // Exact match.
+                    if (grant.roleDefinition.identifier === selectedRole.identifier) {
+                        exactMatch.push(grant);
+                        return;
+                    }
+                }
+            });
+        });
+
+        if (independentGrants.length > 0) {
+            return {mode: 'independent'};
+        }
+
+        if (exactMatch.length > 0) {
+            exactMatch.sort((a, b) => {
+                return a['@id'].localeCompare(b['@id']);
+            });
+            return {mode: 'shared', shareOf: exactMatch[0]['@id']};
+        }
+
+        if (shareableGrants.length > 0) {
+            // We have to choose the weakest role to share
+            let roleStrength = new Map();
+            shareableGrants.forEach((grant) => {
+                const role = this.roles.get(grant.roleDefinition['@id']);
+                roleStrength.set(role.identifier, role.roleActions.length);
+            });
+            // Sort the grants by the strength of the roles
+            shareableGrants.sort((a, b) => {
+                const roleA = this.roles.get(a.roleDefinition['@id']);
+                const roleB = this.roles.get(b.roleDefinition['@id']);
+                const strengthDifference =
+                    roleStrength.get(roleA.identifier) - roleStrength.get(roleB.identifier);
+                // If the strength is the same, sort by role IRI to have a consistent order
+                return strengthDifference || a['@id'].localeCompare(b['@id']);
+            });
+
+            // Return the weakest role to share
+            return {mode: 'shared', shareOf: shareableGrants[0]['@id']};
+        }
+
+        return {mode: 'unavailable'};
     }
 
     /**
@@ -1227,7 +1352,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
             holderKey: holderKey,
             currentDraftIdentifier: currentDraftIdentifier,
             currentGrantIdentifier: currentGrantIdentifier,
-        });
+        }).filter((role) => this._resolveGrantCreation(role['@id']).mode !== 'unavailable');
     }
 
     /**
@@ -1605,7 +1730,19 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
      */
     async _createRoleGrant(grantSelection, holderFields) {
         try {
-            const response = await this._apiPostResourceActionGrant(grantSelection, holderFields);
+            // Filter out roles that the holder can't receive.
+            const creation = this._resolveGrantCreation(grantSelection.roleIdentifier);
+
+            if (creation.mode === 'unavailable') {
+                return false;
+            }
+
+            const selection = {
+                ...grantSelection,
+                shareOf: creation.mode === 'shared' ? creation.shareOf : null,
+            };
+
+            const response = await this._apiPostResourceActionGrant(selection, holderFields);
             return response.ok;
         } catch (error) {
             console.error('Could not create role grant', grantSelection, error);

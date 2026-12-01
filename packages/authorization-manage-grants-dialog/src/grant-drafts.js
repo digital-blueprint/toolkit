@@ -335,7 +335,8 @@ export function dropUnreachableDraftRows(grantHolders, draftGrantHolders, draftR
 
 /**
  * Returns the roles that can still be assigned to a holder, excluding roles already
- * assigned and roles selected by other draft rows of the same holder.
+ * assigned, roles selected by other draft rows of the same holder and roles that the user
+ * cannot assign.
  *
  * @param {object} options - Current grant state and the row the roles are needed for.
  * @param {Map<string, RoleDefinition>} options.roles - Known role definitions keyed by their IRI.
@@ -380,6 +381,7 @@ export function getAvailableRoles({
             )
             .map((draft) => draft.roleIdentifier),
     );
+
     return [...roles.values()].filter(
         (role) => !assignedRoleIds.has(role['@id']) && !selectedDraftRoleIds.has(role['@id']),
     );

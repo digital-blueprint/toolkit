@@ -124,6 +124,10 @@ export function getAuthorizationManageGrantsDialogCSS() {
             margin-bottom: 1em;
         }
 
+        role-action::marker {
+            font-size: 0.5em;
+        }
+
         .role-can {
             font-weight: 400;
         }
