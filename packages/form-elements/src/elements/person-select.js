@@ -105,7 +105,13 @@ export class DbpPersonSelectElement extends ScopedElementsMixin(DbpBaseElement) 
         let text = person.givenName ?? '';
 
         if (person.familyName) {
-            text += ` ${person.familyName}(${person?.localData?.email})`;
+            text += ` ${person.familyName}`;
+        }
+
+        const email = person?.localData?.email;
+
+        if (typeof email === 'string' && email.trim() !== '') {
+            text += ` (${email})`;
         }
 
         return text;
