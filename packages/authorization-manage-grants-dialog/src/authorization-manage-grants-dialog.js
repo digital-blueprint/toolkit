@@ -134,6 +134,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         this._nextDraftRoleIdentifier = 0;
         /** @type {Map<string, PendingGrantChange[]>} */
         this.pendingGrantChanges = new Map();
+        this._canCreateIndependentGrants = false;
         /** @type {AbortController|null} */
         this._resourceDataController = null;
         /** @type {boolean} Mirrors the expanded state of the modal info panel. */
@@ -166,6 +167,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
             grantHoldersLoadFailed: {state: true},
             draftGrantHolders: {state: true},
             draftRoleGrants: {state: true},
+            _canCreateIndependentGrants: {state: true},
             pendingGrantChanges: {state: true},
             rolesPanelExpanded: {state: true},
             _savingHolderKeys: {state: true},
@@ -342,6 +344,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         this.selectedSubject = null;
         void this.subjectSelectorRef.value?.reset();
         this._loadedResourceKey = null;
+        this._canCreateIndependentGrants = false;
     }
 
     /**
@@ -620,6 +623,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         this._resourceDataController = controller;
         this._loadedResourceKey = this._getResourceKey();
         this.grantHoldersLoadFailed = false;
+        this._canCreateIndependentGrants = false;
 
         this.grantHolders = new Map();
         this.draftGrantHolders = new Map();
@@ -715,6 +719,10 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         this.grantHoldersLoadFailed = false;
         try {
             const grants = await this._apiGetResourceActionGrants(signal);
+            if (signal?.aborted) {
+                return;
+            }
+
             const roleDefinitions = new Map(
                 [...this.roles].map(([iri, role]) => [
                     iri,
@@ -728,6 +736,12 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                     },
                 ]),
             );
+
+            // Ownership may come from action grants, which are excluded from the role-only display.
+            this._canCreateIndependentGrants = grants.some((grant) =>
+                grant.grantedActions.includes('create_grants'),
+            );
+
             const holders = new Map();
             for (const grant of grants) {
                 if (!grant['role']) {
@@ -847,6 +861,12 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         if (!selectedRole) {
             return {mode: 'unavailable'};
         }
+
+        // Resource owners can create grants without referencing a shareOf parent.
+        if (this._canCreateIndependentGrants) {
+            return {mode: 'independent'};
+        }
+
         const requiredActions = selectedRole.roleActions.map((action) => {
             return {
                 action: action?.availableResourceClassAction?.action,
