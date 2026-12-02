@@ -2066,9 +2066,8 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
 
     renderGrantHolderHeading(holder) {
         const name = getGrantHolderDisplayName(holder['subject']);
-        const email = holder['key'].startsWith(`${SUBJECT_TYPE_PERSON}:`)
-            ? holder['subject'].localData?.email
-            : null;
+        const isPerson = holder['key'].startsWith(`${SUBJECT_TYPE_PERSON}:`);
+        const email = isPerson ? holder['subject'].localData?.email : null;
         return html`
             <div class="grant-holder-heading">
                 <div class="grant-holder">
@@ -2077,7 +2076,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                             name="${GRANT_HOLDER_ICONS[holder.type]}"
                             class="holder-type-icon"
                             aria-hidden="true"></dbp-icon>
-                        <h3 class="grant-holder-name">${name}:</h3>
+                        <h3 class="grant-holder-name">${isPerson ? `${name}:` : name}</h3>
                     </div>
                     ${
                         email
