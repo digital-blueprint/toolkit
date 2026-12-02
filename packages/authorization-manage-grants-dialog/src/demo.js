@@ -345,6 +345,7 @@ export class AuthorizationManageGrantsDialogDemo extends AuthMixin(
                         ? html`
                               <dbp-button
                                   type="is-primary"
+                                  class="open-dialog-button"
                                   value="${i18n.t('auth-manage-dialog.buttons.open')}"
                                   no-spinner-on-click
                                   @click="${() => this._('#manage-grants-dialog').open()}"></dbp-button>
@@ -370,7 +371,7 @@ export class AuthorizationManageGrantsDialogDemo extends AuthMixin(
         const i18n = this._i18n;
 
         return html`
-            <h2>${i18n.t('auth-manage-dialog.demo-title')}</h2>
+            <h2 class="title">${i18n.t('auth-manage-dialog.demo-title')}</h2>
             <dbp-notification id="dbp-notification" lang="${this.lang}"></dbp-notification>
             <div class="login-button-container">${this.getAuthComponentHtml()}</div>
 
