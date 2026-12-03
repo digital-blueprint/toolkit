@@ -27,19 +27,9 @@
     <!-- Prevent Chrome/Edge from suggesting to translate the page -->
     <meta name="google" content="notranslate">
 
-    <!-- Font related CSS -->
+    <link rel="stylesheet" href="<%= getPrivateUrl('fonts/demo-fonts.css') %>">
     <style>
-
-        @import "<%= getPrivateUrl('fonts/nunito-sans/300.css') %>";
-        @import "<%= getPrivateUrl('fonts/nunito-sans/300-italic.css') %>";
-        @import "<%= getPrivateUrl('fonts/nunito-sans/600.css') %>";
-        @import "<%= getPrivateUrl('fonts/nunito-sans/600-italic.css') %>";
-
-
         body {
-            font-family: 'Nunito Sans', 'Calibri', 'Arial', 'sans-serif';
-            line-height: 1.4;
-            font-weight: 400;
             margin: 0;
         }
 

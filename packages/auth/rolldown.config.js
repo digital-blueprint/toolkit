@@ -3,7 +3,13 @@ import url from 'node:url';
 import process from 'node:process';
 import serve from 'rollup-plugin-serve';
 import emitEJS from 'rollup-plugin-emit-ejs';
-import {getDistPath, assetPlugin, getResolveModules, getPort} from '@dbp-toolkit/dev-utils';
+import {
+    getDistPath,
+    assetPlugin,
+    getPackagePath,
+    getResolveModules,
+    getPort,
+} from '@dbp-toolkit/dev-utils';
 import config from '../../demo.common.config.js';
 import {createRequire} from 'node:module';
 
@@ -54,7 +60,18 @@ export default {
             },
         }),
         await assetPlugin(pkg.name, 'dist', {
-            copyTargets: [{src: 'assets/silent-check-sso.html', dest: 'dist'}],
+            copyTargets: [
+                {
+                    src: await getPackagePath('@dbp-toolkit/common', 'assets/demo-fonts.css'),
+                    dest: `dist/${privatePath}/fonts`,
+                },
+                {src: 'assets/silent-check-sso.html', dest: 'dist'},
+                {
+                    src: await getPackagePath('@fontsource/nunito-sans', '.'),
+                    dest: `dist/${privatePath}/fonts`,
+                    rename: 'nunito-sans',
+                },
+            ],
         }),
 
         process.env.ROLLUP_WATCH === 'true'

@@ -182,6 +182,10 @@ Dependencies:
                 },
                 {src: 'assets/silent-check-sso.html', dest: 'dist'},
                 {
+                    src: await getPackagePath('@dbp-toolkit/common', 'assets/demo-fonts.css'),
+                    dest: 'dist/' + (await getDistPath(pkg.name, 'fonts')),
+                },
+                {
                     src: await getPackagePath('@fontsource/nunito-sans', '.'),
                     dest: 'dist/' + (await getDistPath(pkg.name, 'fonts')),
                     rename: 'nunito-sans',

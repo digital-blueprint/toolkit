@@ -2,3 +2,5 @@ node_modules
 .idea
 npm-debug.log
 package-lock.json
+/dist/index.html
+/dist/local/@dbp-toolkit/common/fonts/

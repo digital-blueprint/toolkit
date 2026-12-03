@@ -1,0 +1,11 @@
+@import './nunito-sans/300.css';
+@import './nunito-sans/300-italic.css';
+@import './nunito-sans/600.css';
+@import './nunito-sans/600-italic.css';
+
+:root {
+    font-family: 'Nunito Sans', Calibri, Arial, sans-serif;
+    font-weight: 300;
+    line-height: 1.4;
+    --dbp-override-font-weight-bold: 600;
+}

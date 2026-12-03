@@ -3,12 +3,20 @@ import url from 'node:url';
 import serve from 'rollup-plugin-serve';
 import emitEJS from 'rollup-plugin-emit-ejs';
 import {replacePlugin} from 'rolldown/plugins';
-import {getBuildInfo, assetPlugin, getResolveModules, getPort} from '@dbp-toolkit/dev-utils';
+import {
+    getBuildInfo,
+    assetPlugin,
+    getDistPath,
+    getPackagePath,
+    getResolveModules,
+    getPort,
+} from '@dbp-toolkit/dev-utils';
 import {createRequire} from 'node:module';
 import process from 'node:process';
 
 const require = createRequire(import.meta.url);
 const pkg = require('./package.json');
+const privatePath = await getDistPath(pkg.name);
 const basePath = '/dist/';
 const build = typeof process.env.BUILD !== 'undefined' ? process.env.BUILD : 'local';
 console.log('build: ' + build);
@@ -45,7 +53,7 @@ export default {
                     return url.resolve(basePath, p);
                 },
                 getPrivateUrl: (p) => {
-                    return url.resolve(`${basePath}local/${pkg.name}/`, p);
+                    return `${privatePath}/${p}`;
                 },
                 name: pkg.name,
                 environment: build,
@@ -54,6 +62,15 @@ export default {
         }),
         await assetPlugin(pkg.name, 'dist', {
             copyTargets: [
+                {
+                    src: await getPackagePath('@dbp-toolkit/common', 'assets/demo-fonts.css'),
+                    dest: `dist/${privatePath}/fonts`,
+                },
+                {
+                    src: await getPackagePath('@fontsource/nunito-sans', '.'),
+                    dest: `dist/${privatePath}/fonts`,
+                    rename: 'nunito-sans',
+                },
                 {src: 'assets/index.html', dest: 'dist'},
                 {src: 'assets/favicon.ico', dest: 'dist'},
             ],

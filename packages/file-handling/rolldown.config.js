@@ -1,11 +1,19 @@
 import {globSync} from 'node:fs';
 import serve from 'rollup-plugin-serve';
-import {assetPlugin, getResolveModules, getPort} from '@dbp-toolkit/dev-utils';
+import emitEJS from 'rollup-plugin-emit-ejs';
+import {
+    assetPlugin,
+    getDistPath,
+    getPackagePath,
+    getResolveModules,
+    getPort,
+} from '@dbp-toolkit/dev-utils';
 import process from 'node:process';
 import {createRequire} from 'node:module';
 
 const require = createRequire(import.meta.url);
 const pkg = require('./package.json');
+const privatePath = await getDistPath(pkg.name);
 const build = typeof process.env.BUILD !== 'undefined' ? process.env.BUILD : 'local';
 const buildFull = process.env.ROLLUP_WATCH !== 'true' && build !== 'test';
 console.log('build: ' + build);
@@ -35,9 +43,22 @@ export default {
         modules: getResolveModules(),
     },
     plugins: [
+        emitEJS({
+            src: 'assets',
+            include: ['**/*.ejs'],
+            data: {getPrivateUrl: (path) => `${privatePath}/${path}`},
+        }),
         await assetPlugin(pkg.name, 'dist', {
             copyTargets: [
-                {src: 'assets/index.html', dest: 'dist'},
+                {
+                    src: await getPackagePath('@dbp-toolkit/common', 'assets/demo-fonts.css'),
+                    dest: `dist/${privatePath}/fonts`,
+                },
+                {
+                    src: await getPackagePath('@fontsource/nunito-sans', '.'),
+                    dest: `dist/${privatePath}/fonts`,
+                    rename: 'nunito-sans',
+                },
                 {src: 'assets/favicon.ico', dest: 'dist'},
                 {src: 'assets/silent-check-sso.html', dest: 'dist'},
             ],
