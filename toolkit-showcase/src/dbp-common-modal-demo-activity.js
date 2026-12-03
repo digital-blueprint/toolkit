@@ -66,7 +66,7 @@ class DbpCommonModalDemoActivity extends ScopedElementsMixin(AdapterLitElement) 
 
                 .control h3 {
                     color: var(--dbp-content);
-                    font-weight: 600;
+                    font-weight: var(--dbp-font-weight-bold);
                     line-height: 1.125;
                     margin-top: 1.5em;
                     font-size: 1.25em;

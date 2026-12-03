@@ -1163,7 +1163,7 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
 
             .menu a.selected {
                 border-left: 3px solid var(--dbp-accent);
-                font-weight: bolder;
+                font-weight: var(--dbp-font-weight-bold);
                 padding-left: 0.5em;
                 padding-right: 0.3em;
             }

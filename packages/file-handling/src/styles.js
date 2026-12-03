@@ -80,7 +80,7 @@ export function getFileHandlingCss() {
         }
 
         .modal-nav .active p {
-            font-weight: bold;
+            font-weight: var(--dbp-font-weight-bold);
         }
 
         .modal-nav .active .nav-icon {

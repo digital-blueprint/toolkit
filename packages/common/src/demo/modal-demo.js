@@ -37,7 +37,7 @@ export class DbpModalDemo extends LangMixin(ScopedElementsMixin(DBPLitElement), 
 
             .content h2 {
                 color: var(--dbp-content);
-                font-weight: 600;
+                font-weight: var(--dbp-font-weight-bold);
                 line-height: 1.125;
                 margin-top: 2em;
                 font-size: 1.5em;
@@ -46,7 +46,7 @@ export class DbpModalDemo extends LangMixin(ScopedElementsMixin(DBPLitElement), 
 
             .content h3 {
                 color: var(--dbp-content);
-                font-weight: 600;
+                font-weight: var(--dbp-font-weight-bold);
                 line-height: 1.125;
                 margin-top: 1.5em;
                 font-size: 1.17em;

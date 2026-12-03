@@ -49,7 +49,7 @@ export class DbpMiscDemo extends LangMixin(ScopedElementsMixin(DBPLitElement), c
             .content h5,
             .content h6 {
                 color: var(--dbp-content);
-                font-weight: 600;
+                font-weight: var(--dbp-font-weight-bold);
                 line-height: 1.125;
                 margin-top: 2em;
             }

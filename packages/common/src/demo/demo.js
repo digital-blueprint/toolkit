@@ -61,7 +61,7 @@ export class DbpCommonDemo extends LangMixin(ScopedElementsMixin(DBPLitElement),
                 font-size: 2em;
                 margin-bottom: 0.5em;
                 color: var(--dbp-content);
-                font-weight: 600;
+                font-weight: var(--dbp-font-weight-bold);
                 line-height: 1.125;
             }
         `;

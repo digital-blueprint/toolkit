@@ -1,6 +1,7 @@
 import {css, html} from 'lit';
 import {createInstance} from './i18n';
 import {AuthMixin, ScopedElementsMixin, LangMixin} from '@dbp-toolkit/common';
+import {getFontWeightCSS} from '@dbp-toolkit/common/styles';
 import DBPLitElement from '@dbp-toolkit/common/dbp-lit-element';
 
 export class DbpBaseView extends LangMixin(
@@ -26,6 +27,7 @@ export class DbpBaseView extends LangMixin(
 
     static get styles() {
         return [
+            getFontWeightCSS(),
             // language=css
             css`
                 fieldset {
@@ -36,7 +38,7 @@ export class DbpBaseView extends LangMixin(
 
                 slot[name='label'],
                 fieldset label {
-                    font-weight: var(--dbp-label-font-weight, bolder);
+                    font-weight: var(--dbp-label-font-weight, var(--dbp-font-weight-bold));
                     display: block;
                 }
 

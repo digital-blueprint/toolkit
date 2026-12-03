@@ -45,14 +45,9 @@ export class InlineNotification extends DBPLitElement {
             }
 
             .notification h3 {
-                font-weight: bold;
-                margin-bottom: 3px;
-            }
-
-            .notification h3 {
                 margin: 0 0 3px 0;
                 font: inherit;
-                font-weight: bold;
+                font-weight: var(--dbp-font-weight-bold);
             }
         `;
     }

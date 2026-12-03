@@ -1467,7 +1467,7 @@ export class TabulatorTable extends LangMixin(ScopedElementsMixin(DBPLitElement)
             .tabulator .tabulator-footer .tabulator-paginator .tabulator-page.active {
                 background: var(--dbp-selected);
                 color: var(--dbp-on-selected-surface);
-                font-weight: bold;
+                font-weight: var(--dbp-font-weight-bold);
             }
 
             .tabulator .tabulator-footer .tabulator-page:not(disabled):hover {

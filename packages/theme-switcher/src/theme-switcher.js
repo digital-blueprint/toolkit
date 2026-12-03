@@ -167,7 +167,7 @@ export class ThemeSwitcher extends LangMixin(
             }
 
             .active {
-                font-weight: bolder;
+                font-weight: var(--dbp-font-weight-bold);
             }
 
             a:hover:not(.active),

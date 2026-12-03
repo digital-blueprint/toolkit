@@ -425,6 +425,7 @@ export class Modal extends LangMixin(ScopedElementsMixin(DBPLitElement), createI
     static get styles() {
         // language=css
         return css`
+            ${commonStyles.getThemeCSS()}
             ${commonStyles.getNativeModalDialogCSS()}
             ${commonStyles.getNativeModalDialogPrintCSS()}
         `;

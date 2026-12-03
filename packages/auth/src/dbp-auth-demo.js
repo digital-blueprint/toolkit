@@ -4,9 +4,12 @@ import {ScopedElementsMixin, LangMixin} from '@dbp-toolkit/common';
 import {AuthKeycloak} from './auth-keycloak.js';
 import {LoginButton} from './login-button.js';
 import * as commonUtils from '@dbp-toolkit/common/utils';
+import {getFontWeightCSS} from '@dbp-toolkit/common/styles';
 import DBPLitElement from '@dbp-toolkit/common/dbp-lit-element';
 
 export class DbpAuthDemo extends LangMixin(ScopedElementsMixin(DBPLitElement), createInstance) {
+    static styles = getFontWeightCSS();
+
     constructor() {
         super();
         this.entryPointUrl = '';
@@ -100,7 +103,7 @@ export class DbpAuthDemo extends LangMixin(ScopedElementsMixin(DBPLitElement), c
                 .content h5,
                 .content h6 {
                     color: var(--dbp-content);
-                    font-weight: 600;
+                    font-weight: var(--dbp-font-weight-bold);
                     line-height: 1.125;
                 }
 

@@ -369,7 +369,7 @@ export class Notification extends LangMixin(ScopedElementsMixin(DBPLitElement), 
 
             .notification h3 {
                 font: inherit;
-                font-weight: bold;
+                font-weight: var(--dbp-font-weight-bold);
                 margin-bottom: 3px;
             }
         `;

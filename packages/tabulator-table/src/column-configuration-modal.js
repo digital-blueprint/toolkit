@@ -162,7 +162,7 @@ export class ColumnConfigurationModal extends ScopedElementsMixin(DBPLitElement)
                     color: var(--dbp-on-muted-surface);
                     display: flex;
                     flex: 0 0 50px;
-                    font-weight: bold;
+                    font-weight: var(--dbp-font-weight-bold);
                     justify-content: center;
                 }
 

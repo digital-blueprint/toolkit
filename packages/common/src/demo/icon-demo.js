@@ -115,7 +115,7 @@ export class DbpIconDemo extends LangMixin(ScopedElementsMixin(DBPLitElement), c
 
             .content h2 {
                 color: var(--dbp-content);
-                font-weight: 600;
+                font-weight: var(--dbp-font-weight-bold);
                 line-height: 1.125;
                 margin-top: 2em;
                 font-size: 1.5em;
@@ -167,7 +167,7 @@ export class DbpIconDemo extends LangMixin(ScopedElementsMixin(DBPLitElement), c
             .size-control label {
                 display: block;
                 margin-bottom: 0.5rem;
-                font-weight: 500;
+                font-weight: var(--dbp-font-weight-bold);
                 color: var(--dbp-content);
             }
 
@@ -205,7 +205,7 @@ export class DbpIconDemo extends LangMixin(ScopedElementsMixin(DBPLitElement), c
             .size-value {
                 min-width: 60px;
                 text-align: right;
-                font-weight: 500;
+                font-weight: var(--dbp-font-weight-bold);
                 color: var(--dbp-content);
                 font-family: monospace;
             }

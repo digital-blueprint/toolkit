@@ -1,6 +1,19 @@
 import {css, unsafeCSS} from 'lit';
 import {getIconSVGURL} from './icon.js';
 
+export function getFontWeightCSS() {
+    return css`
+        :host,
+        :root {
+            --dbp-font-weight-bold: var(--dbp-override-font-weight-bold, bolder);
+        }
+
+        :where(b, strong) {
+            font-weight: var(--dbp-font-weight-bold);
+        }
+    `;
+}
+
 /**
  * We want to have "neutral" colors here
  *
@@ -9,6 +22,8 @@ import {getIconSVGURL} from './icon.js';
 export function getThemeCSS() {
     // language=css
     return css`
+        ${getFontWeightCSS()}
+
         :host {
             /* new new variables */
             --dbp-background: var(--dbp-override-background, #ffffff);
@@ -169,6 +184,8 @@ export function getGeneralCSS(doMarginPaddingReset = true) {
 
     // language=css
     return css`
+        ${getFontWeightCSS()}
+
         h2 {
             font-size: 1.5rem;
             font-weight: 300;
@@ -243,7 +260,7 @@ export function getGeneralCSS(doMarginPaddingReset = true) {
         .label {
             margin-bottom: 0.5em;
             display: block;
-            font-weight: 600;
+            font-weight: var(--dbp-font-weight-bold);
         }
 
         .hidden {
@@ -683,6 +700,8 @@ export function getNotificationCSS() {
 export function getButtonCSS() {
     // language=css
     return css`
+        ${getFontWeightCSS()}
+
         button.button,
         .button,
         button.dt-button {
@@ -698,7 +717,7 @@ export function getButtonCSS() {
             text-align: center;
             white-space: nowrap;
             font-size: inherit;
-            font-weight: bolder;
+            font-weight: var(--dbp-font-weight-bold);
             font-family: inherit;
             transition:
                 all 0.15s ease 0s,
@@ -1715,6 +1734,8 @@ export function getSelect2CSS() {
 export function getModalDialogCSS() {
     // language=css
     return css`
+        ${getFontWeightCSS()}
+
         /**************************\\
           Modal Styles
         \\**************************/
@@ -1791,7 +1812,7 @@ export function getModalDialogCSS() {
 
         .modal-title h2 {
             margin: 0;
-            font-weight: 600;
+            font-weight: var(--dbp-font-weight-bold);
         }
 
         #filter-modal-box p {
@@ -1864,7 +1885,6 @@ export function getNativeModalDialogCSS() {
             font-size: var(--dbp-modal--font-size, 1rem);
             --dbp-modal-animation: mmFadeIn;
             --dbp-modal-title-font-size: 1.5em;
-            --dbp-modal-title-font-weight: 600;
             --dbp-modal-content-overflow-y: auto;
             --dbp-modal-overflow: hidden;
         }
@@ -2163,7 +2183,7 @@ export function getNativeModalDialogCSS() {
         .modal-title {
             margin: 0;
             padding: var(--dbp-modal-title-padding, 0);
-            font-weight: var(--dbp-modal-title-font-weight, 300);
+            font-weight: var(--dbp-modal-title-font-weight, var(--dbp-font-weight-bold));
             font-size: var(--dbp-modal-title-font-size, 1rem);
             background: var(--dbp-modal-title-background);
         }

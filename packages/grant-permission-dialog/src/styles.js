@@ -26,7 +26,7 @@ export function getGrantPermissionDialogCSS() {
         dbp-modal .header h3 {
             font-size: 2em;
             line-height: 1.2;
-            font-weight: bold;
+            font-weight: var(--dbp-font-weight-bold);
             margin: 0 1em 0 0;
             overflow-wrap: anywhere;
         }
