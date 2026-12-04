@@ -31,6 +31,8 @@ function mimeTypesToAccept(mimeTypes) {
 /**
  * FileSource web component
  */
+import {openFileDialog} from './dialog-adapter.js';
+
 export class FileSource extends LangMixin(
     ScopedElementsMixin(DbpFileHandlingLitElement),
     createInstance,
@@ -539,6 +541,10 @@ export class FileSource extends LangMixin(
     }
 
     openDialog() {
+        openFileDialog(this, 'source', () => this._openDefaultDialog());
+    }
+
+    _openDefaultDialog() {
         if (this.enabledTargets.includes('nextcloud')) {
             this.loadWebdavDirectory();
         }

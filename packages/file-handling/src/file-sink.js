@@ -15,6 +15,8 @@ import {name as pkgName} from '../package.json';
 /**
  * FileSink web component
  */
+import {openFileDialog} from './dialog-adapter.js';
+
 export class FileSink extends LangMixin(
     ScopedElementsMixin(DbpFileHandlingLitElement),
     createInstance,
@@ -492,6 +494,10 @@ export class FileSink extends LangMixin(
     }
 
     openDialog() {
+        openFileDialog(this, 'sink', () => this._openDefaultDialog());
+    }
+
+    _openDefaultDialog() {
         if (this.enabledTargets.includes('nextcloud')) {
             this.loadWebdavDirectory();
         }

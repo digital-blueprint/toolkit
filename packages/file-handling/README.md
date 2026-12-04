@@ -396,3 +396,11 @@ Jump to <http://localhost:8002> and you should get a demo page.
 To use the Nextcloud functionality you need a running Nextcloud server with the
 [webapppassword](https://gitlab.tugraz.at/dbp/nextcloud/webapppassword) Nextcloud app like this
 [Nextcloud Development Environment](https://gitlab.tugraz.at/dbp/nextcloud/webapppassword/-/tree/master/docker).
+
+### Host file dialogs
+
+`FileSource` and `FileSink` emit a bubbling, composed, cancelable `dbp-file-dialog-open` event when
+they open a picker. A host can call `preventDefault()` synchronously to handle the dialog instead.
+The event's detail contains `kind` (`source` or `sink`), `element` (the component requesting the
+dialog), and `openDefault()` (for example, to offer a device upload/download fallback). Calling
+`openDefault()` does not emit the event again.
