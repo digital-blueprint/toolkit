@@ -17,3 +17,8 @@
     - Also make sure there is a proper `.gitignore` file in the new package that ignores the `dist/` folder and any other
       files that shouldn't be committed. Look at `packages/app-shell/.gitignore` for an example.
 - This repo uses npm and not pnpm. Ignore the pnpm config and lock files.
+
+## Commit messages
+
+- Use `<package-or-area>: <lowercase imperative summary>`, e.g. `file-handling: add host adapter hook for file dialogs`.
+- When task references are available, append `(task #12345)` or `(task #12345, subtask #67890)`.
