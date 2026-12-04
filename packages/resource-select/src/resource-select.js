@@ -1,7 +1,8 @@
 /// <reference path="./select2-css.d.ts" />
+/// <reference types="select2" />
 
 import $ from 'jquery';
-import select2 from 'select2';
+import select2 from 'select2/dist/js/select2.js';
 import select2CSSPath from 'select2/dist/css/select2.min.css';
 import {createInstance} from './i18n.js';
 import {css, html} from 'lit';
@@ -125,7 +126,7 @@ export class ResourceSelect extends LangMixin(
 
     _clearSelect2() {
         const $select = this._getSelect2();
-        console.assert($select.length, 'select2 missing');
+        console.assert($select.length > 0, 'select2 missing');
 
         // we need to destroy Select2 and remove the event listeners before we can initialize it again
         if (this._IsSelect2Initialized($select)) {
@@ -413,7 +414,7 @@ export class ResourceSelect extends LangMixin(
         await this.updateComplete;
 
         const $select = this._getSelect2();
-        console.assert($select.length, 'select2 missing');
+        console.assert($select.length > 0, 'select2 missing');
 
         // Show an empty select until we load the resources
         this._clearSelect2();
@@ -597,7 +598,7 @@ export class ResourceSelect extends LangMixin(
         }
 
         const $select = this._getSelect2();
-        console.assert($select.length, 'select2 missing');
+        console.assert($select.length > 0, 'select2 missing');
 
         this._clearSelect2();
 
@@ -611,7 +612,10 @@ export class ResourceSelect extends LangMixin(
                 placeholder: this._getPlaceholder(),
                 dropdownParent: this._$('#select-resource-dropdown'),
                 disabled: this.disabled,
-                templateResult: (result) => this._renderResult(result),
+                templateResult: (result) => {
+                    const rendered = this._renderResult(result);
+                    return typeof rendered === 'string' ? rendered : $(rendered);
+                },
                 ajax: {
                     delay: SEARCH_DELAY,
                     ...this._getSearchAjaxOptions(),
@@ -622,7 +626,7 @@ export class ResourceSelect extends LangMixin(
             })
             .on('select2:select', (event) => {
                 const data = event.params.data;
-                const object = data.resource ?? null;
+                const object = 'resource' in data ? (data.resource ?? null) : null;
                 if (this.multiple) {
                     this._setSelection([...this.values, data.id], [...this.valueObjects, object]);
                 } else {
@@ -659,7 +663,7 @@ export class ResourceSelect extends LangMixin(
                 );
             }
         } else {
-            $select.val(null).trigger('change');
+            $select.val('').trigger('change');
         }
     }
 
@@ -670,7 +674,7 @@ export class ResourceSelect extends LangMixin(
         }
 
         const $select = this._getSelect2();
-        console.assert($select.length, 'select2 missing');
+        console.assert($select.length > 0, 'select2 missing');
 
         const data = this._resources.map((item) => {
             return {id: item['@id'], text: this._getText(item)};

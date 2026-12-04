@@ -1,3 +1,5 @@
+/// <reference types="select2" />
+
 import {css, html} from 'lit';
 import {createRef, ref} from 'lit/directives/ref.js';
 import {ScopedElementsMixin} from '@dbp-toolkit/common';
@@ -5,7 +7,7 @@ import * as commonUtils from '@dbp-toolkit/common/utils';
 import * as commonStyles from '@dbp-toolkit/common/styles';
 import select2CSSPath from 'select2/dist/css/select2.min.css';
 import $ from 'jquery';
-import select2 from 'select2';
+import select2 from 'select2/dist/js/select2.js';
 import select2LangDe from '../i18n/de/select2';
 import select2LangEn from '../i18n/en/select2';
 import {DbpBaseElement} from '../base-element.js';
@@ -302,8 +304,8 @@ export class DbpSubmissionSelectElement extends ScopedElementsMixin(DbpBaseEleme
     }
 
     syncSelect2Value() {
-        if (this.select2IsInitialized()) {
-            this.$select.val(this.value || null).trigger('change.select2');
+        if (this.$select && this.select2IsInitialized()) {
+            this.$select.val(this.value || '').trigger('change.select2');
         }
     }
 

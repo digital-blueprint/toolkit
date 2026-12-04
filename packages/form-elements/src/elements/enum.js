@@ -1,3 +1,5 @@
+/// <reference types="select2" />
+
 import {css, html, unsafeCSS} from 'lit';
 import {ScopedElementsMixin, getIconSVGURL} from '@dbp-toolkit/common';
 import {DbpBaseElement} from '../base-element.js';
@@ -7,7 +9,7 @@ import * as commonUtils from '@dbp-toolkit/common/utils';
 import * as commonStyles from '@dbp-toolkit/common/styles';
 import select2CSSPath from 'select2/dist/css/select2.min.css';
 import $ from 'jquery';
-import select2 from 'select2';
+import select2 from 'select2/dist/js/select2.js';
 import select2LangDe from '../i18n/de/select2';
 import select2LangEn from '../i18n/en/select2';
 
@@ -58,7 +60,7 @@ export class DbpEnumElement extends ScopedElementsMixin(DbpBaseElement) {
     }
 
     closeSelect2() {
-        if (this.select2IsInitialized()) {
+        if (this.$select && this.select2IsInitialized()) {
             this.$select.select2('close');
         }
     }
@@ -103,11 +105,11 @@ export class DbpEnumElement extends ScopedElementsMixin(DbpBaseElement) {
     }
 
     handleDocumentPointerDown(event) {
-        if (!this.select2IsInitialized() || !this.$select.select2('isOpen')) return;
+        const selection = this.renderRoot.querySelector('.select2.select2-container--open');
+        if (!selection) return;
 
         // Use the composed path because events outside the shadow root are retargeted to the host.
         const path = event.composedPath();
-        const selection = this.renderRoot.querySelector('.select2');
         const dropdown = this.renderRoot.querySelector('#select-dropdown');
         if (path.includes(selection) || path.includes(dropdown)) return;
 
@@ -629,7 +631,7 @@ export class DbpEnumElement extends ScopedElementsMixin(DbpBaseElement) {
                       .map((checkbox) => checkbox.value)
                 : e.target.value;
         }
-        if (this.isDisplayModeTags()) {
+        if (this.isDisplayModeTags() && this.$select) {
             this.value = this.$select.val();
         }
 
@@ -685,7 +687,7 @@ export class DbpEnumElement extends ScopedElementsMixin(DbpBaseElement) {
                     this.handleEmptyValue();
                     this.generateDataValue();
 
-                    if (this.select2IsInitialized()) {
+                    if (this.$select && this.select2IsInitialized()) {
                         this.$select.val(this.value).trigger('change');
                     }
                     break;

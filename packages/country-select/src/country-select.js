@@ -1,7 +1,8 @@
 /// <reference path="./select2-css.d.ts" />
+/// <reference types="select2" />
 
 import $ from 'jquery';
-import select2 from 'select2';
+import select2 from 'select2/dist/js/select2.js';
 import select2LangDe from './i18n/de/select2';
 import select2LangEn from './i18n/en/select2';
 import {css, html} from 'lit';
@@ -51,7 +52,7 @@ export class CountrySelect extends LangMixin(
         // Reset value attribute to really make sure it is empty and will trigger a change event
         // when it is set again with the previous value
         $(this).attr('value', '');
-        this.$select.val(null).trigger('change').trigger('select2:unselect');
+        this.$select?.val('').trigger('change').trigger('select2:unselect');
 
         // Fire a change event
         this.dispatchEvent(
@@ -171,7 +172,7 @@ export class CountrySelect extends LangMixin(
                     const parts = term.split(/\s+/);
 
                     const name = data.text.toLowerCase();
-                    const code = data.id.toLowerCase();
+                    const code = 'id' in data ? data.id.toLowerCase() : '';
                     if (parts.length === 1) {
                         if (name.includes(parts[0]) || code.includes(parts[0])) {
                             return data;
@@ -216,7 +217,7 @@ export class CountrySelect extends LangMixin(
                 const selectedCountry = uniqueCountries.find((c) => c.code === selectedCode);
 
                 if (selectedCountry) {
-                    this.$select.val(selectedCode).trigger('change');
+                    this.$select?.val(selectedCode).trigger('change');
                 }
             }
         }, 0);
