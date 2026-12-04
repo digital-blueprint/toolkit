@@ -1,0 +1,46 @@
+{
+    "name": "@dbp-toolkit/nextcloud",
+    "version": "0.1.0",
+    "description": "Host Digital Blueprint activities inside a Nextcloud app",
+    "type": "module",
+    "main": "src/index.js",
+    "exports": {
+        ".": "./src/index.js",
+        "./style.css": "./src/nextcloud.css",
+        "./silent-check-sso.html": "./src/silent-check-sso.html"
+    },
+    "files": [
+        "src"
+    ],
+    "license": "LGPL-2.1-or-later",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/digital-blueprint/toolkit.git",
+        "directory": "packages/nextcloud"
+    },
+    "publishConfig": {
+        "registry": "https://registry.npmjs.org",
+        "access": "public"
+    },
+    "dependencies": {
+        "@dbp-toolkit/auth": "^0.3.10",
+        "@dbp-toolkit/common": "^0.3.19",
+        "@mdi/js": "^7.4.47",
+        "@nextcloud/auth": "^2.0.0",
+        "@nextcloud/dialogs": "^7.0.0",
+        "@nextcloud/initial-state": "^3.0.0",
+        "@nextcloud/l10n": "^3.0.0",
+        "@nextcloud/router": "^3.0.0",
+        "i18next": "^26.0.0 || ^27.0.0",
+        "lit": "^3.0.0"
+    },
+    "devDependencies": {
+        "oxlint": "^1.82.0",
+        "prettier": "^3.0.0"
+    },
+    "scripts": {
+        "test": "node --test",
+        "check": "oxlint src test && prettier --check .",
+        "fix": "oxlint --fix src test && prettier --write ."
+    }
+}

@@ -13,6 +13,8 @@ to hoist all shared dependencies to the top level node_modules.
 
 In addition, we use [lerna](https://lerna.js.org/) for running commands for all contained packages.
 
+To host DBP activities inside Nextcloud, see [`@dbp-toolkit/nextcloud`](packages/nextcloud).
+
 ## Setup
 
 ```

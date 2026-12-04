@@ -43,6 +43,7 @@
         "@dbp-toolkit/grant-permission-dialog": "^0.1.0",
         "@dbp-toolkit/language-select": "^0.3.4",
         "@dbp-toolkit/matomo": "^0.2.13",
+        "@dbp-toolkit/nextcloud": "^0.1.0",
         "@dbp-toolkit/notification": "^0.3.4",
         "@dbp-toolkit/pdf-viewer": "^0.1.4",
         "@dbp-toolkit/qr-code-scanner": "^0.3.5",

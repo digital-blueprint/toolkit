@@ -11,7 +11,7 @@ cd "${ROOT}"
 rm -Rf node_modules
 for d in ./toolkit-showcase ./packages/*; do
 	# Special packages that don't have a build script
-	if [ "$d" = "./packages/dev-utils" ]; then
+	if [ "$d" = "./packages/dev-utils" ] || [ "$d" = "./packages/nextcloud" ]; then
 		continue
 	fi
 	cd "$d"

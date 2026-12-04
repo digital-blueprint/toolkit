@@ -1,0 +1,223 @@
+.dbp-nextcloud-shell {
+    display: contents;
+    --dbp-override-background: var(--color-main-background);
+    --dbp-override-content: var(--color-main-text);
+    --dbp-override-border: 1px solid var(--color-border-maxcontrast);
+    --dbp-override-border-radius: var(--border-radius-element, var(--border-radius-large));
+    --dbp-override-primary: var(--color-primary-element);
+    --dbp-override-on-primary-surface: var(--color-primary-element-text);
+    --dbp-override-secondary: var(--color-main-text);
+    --dbp-override-secondary-surface: var(--color-main-background);
+    --dbp-override-secondary-surface-border-color: var(--color-border-maxcontrast);
+    --dbp-override-muted: var(--color-text-maxcontrast);
+    --dbp-override-selected: var(--color-primary-element-light);
+    --dbp-override-on-selected-surface: var(--color-primary-element-light-text);
+    --dbp-override-accent: var(--color-primary-element);
+    --dbp-override-info: var(--color-element-info);
+    --dbp-override-info-surface: var(--color-info);
+    --dbp-override-on-info-surface: var(--color-info-text);
+    --dbp-override-success: var(--color-element-success);
+    --dbp-override-success-surface: var(--color-success);
+    --dbp-override-on-success-surface: var(--color-success-text);
+    --dbp-override-warning: var(--color-warning);
+    --dbp-override-warning-surface: var(--color-warning);
+    --dbp-override-on-warning-surface: var(--color-main-text);
+    --dbp-override-danger: var(--color-element-error);
+    --dbp-override-danger-surface: var(--color-error);
+    --dbp-override-on-danger-surface: var(--color-error-text);
+    --dbp-override-hover-background-color: var(--color-background-hover);
+    --dbp-override-hover-color: var(--color-main-text);
+}
+
+.dbp-nextcloud-shell > #app-navigation {
+    justify-content: space-between;
+}
+
+.dbp-nextcloud-nav-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin: 0;
+    padding: calc(var(--default-grid-baseline) * 2);
+    list-style: none;
+}
+
+.dbp-nextcloud-nav-list a,
+.dbp-nextcloud-shell #app-navigation .dbp-nextcloud-login-button,
+.dbp-nextcloud-login-status {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: var(--default-clickable-area);
+    margin: 0;
+    padding: 0 calc(var(--default-grid-baseline) * 2) 0 0;
+    border: none;
+    border-radius: var(--border-radius-element, var(--border-radius-large));
+    background-color: transparent;
+    color: var(--color-main-text);
+    font-weight: normal;
+    text-align: start;
+}
+
+.dbp-nextcloud-nav-list a:hover,
+.dbp-nextcloud-nav-list a:focus-visible,
+.dbp-nextcloud-shell #app-navigation .dbp-nextcloud-login-button:hover,
+.dbp-nextcloud-shell #app-navigation .dbp-nextcloud-login-button:focus-visible {
+    background-color: var(--color-background-hover);
+}
+
+.dbp-nextcloud-nav-list a:focus-visible,
+.dbp-nextcloud-shell #app-navigation .dbp-nextcloud-login-button:focus-visible {
+    outline: 2px solid var(--color-main-text);
+    box-shadow: 0 0 0 4px var(--color-main-background);
+}
+
+.dbp-nextcloud-nav-list a.active {
+    background-color: var(--color-primary-element);
+    color: var(--color-primary-element-text);
+    font-weight: bold;
+}
+
+.dbp-nextcloud-nav-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: var(--default-clickable-area);
+    height: var(--default-clickable-area);
+}
+
+.dbp-nextcloud-nav-icon svg,
+.dbp-nextcloud-content-header svg,
+.dbp-nextcloud-empty svg {
+    fill: currentColor;
+}
+
+.dbp-nextcloud-nav-name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.dbp-nextcloud-nav-footer {
+    padding: calc(var(--default-grid-baseline) * 2);
+}
+
+.dbp-nextcloud-login-status {
+    color: var(--color-text-maxcontrast);
+}
+
+.dbp-nextcloud-shell > #app-content {
+    display: flex;
+    flex-direction: column;
+    padding: 0 calc(var(--default-grid-baseline) * 4) calc(var(--default-grid-baseline) * 4);
+}
+
+.dbp-nextcloud-content-header {
+    display: flex;
+    align-items: flex-start;
+    gap: calc(var(--default-grid-baseline) * 2);
+    padding-top: calc(var(--default-grid-baseline) * 2);
+    padding-inline-start: calc(var(--default-clickable-area) + var(--default-grid-baseline));
+}
+
+.dbp-nextcloud-content-header h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: var(--default-clickable-area);
+}
+
+.dbp-nextcloud-content-header p {
+    margin: 0 0 calc(var(--default-grid-baseline) * 4);
+    color: var(--color-text-maxcontrast);
+}
+
+.dbp-nextcloud-shell #app-content .dbp-nextcloud-nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: var(--default-clickable-area);
+    height: var(--default-clickable-area);
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: var(--border-radius-element, 50%);
+    background-color: transparent;
+    color: var(--color-main-text);
+}
+
+.dbp-nextcloud-shell #app-content .dbp-nextcloud-nav-toggle:hover {
+    background-color: var(--color-background-hover);
+}
+
+.dbp-nextcloud-activity {
+    flex-grow: 1;
+}
+
+.dbp-nextcloud-loading {
+    display: flex;
+    justify-content: center;
+    padding: 50px 0;
+}
+
+.dbp-nextcloud-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 600px;
+    margin: 15vh auto 0;
+    text-align: center;
+}
+
+.dbp-nextcloud-empty > svg {
+    width: 64px;
+    height: 64px;
+    opacity: 0.4;
+}
+
+.dbp-nextcloud-empty h2 {
+    margin: calc(var(--default-grid-baseline) * 2) 0;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.dbp-nextcloud-empty .button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--default-grid-baseline);
+    margin-top: calc(var(--default-grid-baseline) * 4);
+}
+
+@media only screen and (width < 1024px) {
+    .dbp-nextcloud-content-header {
+        padding-inline-start: 0;
+    }
+
+    .dbp-nextcloud-shell #app-content .dbp-nextcloud-nav-toggle {
+        display: flex;
+    }
+
+    .dbp-nextcloud-shell > #app-navigation {
+        position: absolute;
+        z-index: 1001;
+        top: 0;
+        bottom: 0;
+        inset-inline-start: 0;
+        height: 100%;
+        transform: translateX(-100%);
+        transition: transform var(--animation-quick, 100ms) ease-in-out;
+        box-shadow: 0 0 10px var(--color-box-shadow);
+        visibility: hidden;
+    }
+
+    [dir='rtl'] .dbp-nextcloud-shell > #app-navigation {
+        transform: translateX(100%);
+    }
+
+    .dbp-nextcloud-shell > #app-navigation.dbp-nextcloud-navigation--open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+}
