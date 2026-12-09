@@ -3,8 +3,10 @@ import {css, html, LitElement} from 'lit';
 import DBPLitElement from '../dbp-lit-element.js';
 import {ScopedElementsMixin} from '../scoped/ScopedElementsMixin.js';
 import * as commonStyles from '../styles.js';
-import {getIconCSS, Icon, LangMixin} from '../index.js';
-import ICONS from './icon-names.js';
+import {getIconCSS, getIconNames, Icon} from '../icon.js';
+import {LangMixin} from '../index.js';
+
+const ICONS = getIconNames();
 
 /**
  * A lazy-load wrapper component that uses Intersection Observer to load its content

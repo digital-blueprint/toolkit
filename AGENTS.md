@@ -5,7 +5,7 @@
 - Only use English variables and comments in the code.
 - Always write clear and concise comments for complex logic, start comments with uppercase letters.
 - If you can use existing dbp-icons, use them instead of creating new icons.
-    - Always loon at `./packages/common/src/demo/icon-names.js` for existing icons.
+    - Always look at `./packages/common/src/icon-names.js` for existing icons.
 - Everything needs to be properly translated with i18next.
 - For dialogs always use dbp-modal.
 - Don't update files in `dist/` folders as they are generated from the source files in the `src/` folders

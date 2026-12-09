@@ -1,10 +1,19 @@
 import {html, LitElement, css} from 'lit';
 import {ifDefined} from 'lit/directives/if-defined.js';
 import * as commonUtils from './common-utils.js';
+import iconNamesByDirectory from './icon-names.js';
 import {name as pkgName} from './../package.json';
 
+export function getIconNames() {
+    return [...new Set(Object.values(iconNamesByDirectory).flat())].sort();
+}
+
 export function getIconSVGURL(name) {
-    return commonUtils.getAssetURL(pkgName, 'icons/' + encodeURI(name) + '.svg');
+    const directory = Object.entries(iconNamesByDirectory).find(([, names]) =>
+        names.includes(name),
+    )?.[0];
+    const path = directory ? `icons/${directory}` : 'icons';
+    return commonUtils.getAssetURL(pkgName, `${path}/${encodeURI(name)}.svg`);
 }
 
 /**
@@ -33,7 +42,7 @@ export function getIconCSS(name) {
 }
 
 /**
- * For icon names see https://lineicons.com
+ * Use getIconNames() to list the bundled icons.
  */
 export class Icon extends LitElement {
     constructor() {
