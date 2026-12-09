@@ -365,7 +365,7 @@ export class Modal extends LangMixin(ScopedElementsMixin(DBPLitElement), createI
      * Manages the focus of the info panel.
      * Gives back the focus to the element that opened the info panel when it is closed, if the focus is still inside the info panel.
      * @param {boolean} expanded - Whether the info panel is expanded or not.
-     * @return {void}
+     * @returns {void}
      */
     _manageInfoPanelFocus(expanded) {
         const panelContent = this.querySelector('[slot="info-panel"]');
