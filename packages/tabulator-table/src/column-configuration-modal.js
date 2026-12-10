@@ -310,11 +310,7 @@ export class ColumnConfigurationModal extends ScopedElementsMixin(DBPLitElement)
                                 </span>
                                 <dbp-icon-button
                                     no-spinner-on-click
-                                    icon-name=${
-                                        column.visible
-                                            ? 'source_icons_eye-empty'
-                                            : 'source_icons_eye-off'
-                                    }
+                                    icon-name=${column.visible ? 'eye-empty' : 'eye-off'}
                                     title=${i18n.t(
                                         column.visible
                                             ? 'tabulator-table.column-configuration.hide-column'
@@ -367,11 +363,11 @@ export class ColumnConfigurationModal extends ScopedElementsMixin(DBPLitElement)
                             ${i18n.t('tabulator-table.column-configuration.reset')}
                         </button>
                         <button class="button is-secondary" @click=${() => this.toggleAll(false)}>
-                            <dbp-icon name="source_icons_eye-off" aria-hidden="true"></dbp-icon>
+                            <dbp-icon name="eye-off" aria-hidden="true"></dbp-icon>
                             ${i18n.t('tabulator-table.column-configuration.hide-all')}
                         </button>
                         <button class="button is-secondary" @click=${() => this.toggleAll(true)}>
-                            <dbp-icon name="source_icons_eye-empty" aria-hidden="true"></dbp-icon>
+                            <dbp-icon name="eye-empty" aria-hidden="true"></dbp-icon>
                             ${i18n.t('tabulator-table.column-configuration.show-all')}
                         </button>
                     </div>
