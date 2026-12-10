@@ -28,6 +28,30 @@ The following icons come from [Iconoir](https://iconoir.com/), copyright (c)
 - [`send-diagonal.svg`](https://github.com/iconoir-icons/iconoir/blob/v5.3.1/icons/send-diagonal.svg)
   was re-exported.
 
-### Other custom icons
+### Adapted from LineIcons 1.1
 
-TODO
+Each entry lists a custom SVG followed by the LineIcons 1.1 SVGs it
+incorporates or adapts.
+
+- `add-job.svg`: `add-file.svg`
+- `checkmark.svg`: `checkmark-circle.svg`
+- `delete-selection.svg`: `trash.svg`
+- `download-complete.svg`: `download.svg`, `checkmark-circle.svg`
+- `edit-permission.svg`: `lock.svg`
+- `information-circle.svg`: `checkmark-circle.svg`
+- `open-new-window.svg`: `arrow-top-right.svg`
+- `spinner-arrow-mirrored.svg`: `spinner-arrow.svg`
+- `undo.svg`: `spinner-arrow.svg`, `alarm-clock.svg`
+- `warning-high.svg`: `warning.svg`
+
+### Project-made icons
+
+The following icons use the same license as the Toolkit common package
+([LGPL-2.1-or-later](../../LICENSE)):
+
+- `contrast.svg`
+- `deselect-all.svg`
+- `menu-dots.svg`
+- `select-all.svg`
+- `share2.svg`
+- `tags.svg`
