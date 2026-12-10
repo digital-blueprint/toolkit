@@ -4,16 +4,35 @@ import * as commonUtils from './common-utils.js';
 import iconNamesByDirectory from './icon-names.js';
 import {name as pkgName} from './../package.json';
 
+const iconAliases = [
+    ['iconoir_settings', 'settings'],
+    ['source_icons_eye-empty', 'eye-empty'],
+    ['source_icons_eye-off', 'eye-off'],
+];
+
 export function getIconNames() {
     return [...new Set(Object.values(iconNamesByDirectory).flat())].sort();
 }
 
 export function getIconSVGURL(name) {
+    const iconName = iconAliases.find(([alias]) => alias === name)?.[1] ?? name;
     const directory = Object.entries(iconNamesByDirectory).find(([, names]) =>
-        names.includes(name),
+        names.includes(iconName),
     )?.[0];
     const path = directory ? `icons/${directory}` : 'icons';
-    return commonUtils.getAssetURL(pkgName, `${path}/${encodeURI(name)}.svg`);
+    return commonUtils.getAssetURL(pkgName, `${path}/${encodeURI(iconName)}.svg`);
+}
+
+function getIconMaskImage(name) {
+    const iconPart = name.trim().split(' ').join('');
+    const pair = iconAliases.find(([alias, canonical]) => alias === name || canonical === name);
+    const alternateName = pair?.find((entry) => entry !== name);
+    const iconURL = `url(${getIconSVGURL(name)})`;
+    // Prefer the requested name's CSS override, then fall back to its other name.
+    const fallback = alternateName
+        ? `var(--dbp-override-icon-${alternateName}, ${iconURL})`
+        : iconURL;
+    return `var(--dbp-override-icon-${iconPart}, ${fallback})`;
 }
 
 /**
@@ -23,12 +42,11 @@ export function getIconSVGURL(name) {
  * @returns {string}
  */
 export function getIconCSS(name) {
-    const iconPart = name.trim().split(' ').join('');
-    const iconURL = getIconSVGURL(name);
+    const maskImage = getIconMaskImage(name);
     return `
         background-color: currentColor;
-        mask-image: var(--dbp-override-icon-${iconPart}, url(${iconURL}));
-        -webkit-mask-image: var(--dbp-override-icon-${iconPart}, url(${iconURL}));
+        mask-image: ${maskImage};
+        -webkit-mask-image: ${maskImage};
         mask-size: contain;
         -webkit-mask-size: contain;
         mask-repeat: no-repeat;
@@ -88,14 +106,13 @@ export class Icon extends LitElement {
     }
 
     render() {
-        const iconURL = getIconSVGURL(this.name);
-        const iconPart = this.name.trim().split(' ').join('');
+        const maskImage = getIconMaskImage(this.name);
 
         return html`
             <style>
                 #svg {
-                    -webkit-mask-image: var(--dbp-override-icon-${iconPart}, url(${iconURL}));
-                    mask-image: var(--dbp-override-icon-${iconPart}, url(${iconURL}));
+                    -webkit-mask-image: ${maskImage};
+                    mask-image: ${maskImage};
                 }
             </style>
             <div
