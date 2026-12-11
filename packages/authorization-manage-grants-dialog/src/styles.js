@@ -169,8 +169,28 @@ export function getAuthorizationManageGrantsDialogCSS() {
             margin-top: 1em;
         }
 
-        .main-content.close-confirmation {
+        .main-content.close-confirmation .add-resource-container,
+        .main-content.close-confirmation .grants-list-container {
             filter: blur(2px);
+        }
+
+        .close-confirmation-warning {
+            position: absolute;
+            top: 0;
+            background: var(--dbp-warning-surface);
+            color: var(--dbp-on-warning-surface);
+            width: calc(100% - 2em);
+            padding: 1em;
+            z-index: 10;
+        }
+
+        .close-confirmation-warning h3 {
+            margin: 0 0 0.5em;
+            font-weight: bold;
+        }
+
+        .close-confirmation-warning p {
+            margin: 0;
         }
 
         .main-content.close-confirmation:after {
@@ -182,6 +202,7 @@ export function getAuthorizationManageGrantsDialogCSS() {
             top: 0;
             left: 0;
             background-color: rgba(0, 0, 0, 0.2);
+            z-index: 9;
         }
 
         .footer-actions,
@@ -198,14 +219,6 @@ export function getAuthorizationManageGrantsDialogCSS() {
 
         .close-confirmation {
             width: 100%;
-        }
-
-        .close-confirmation h3 {
-            margin: 0 0 0.5em;
-        }
-
-        .close-confirmation p {
-            margin: 0 0 1em;
         }
 
         .main-content {
@@ -415,6 +428,13 @@ export function getAuthorizationManageGrantsDialogCSS() {
             display: flex;
             gap: 1em;
             /*justify-content: space-between;*/
+        }
+
+        @media (max-width: 999px) {
+            .close-confirmation-warning {
+                bottom: 0;
+                top: initial;
+            }
         }
 
         @media (max-width: 600px) {

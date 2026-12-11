@@ -2358,16 +2358,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         const i18n = this._i18n;
         const saving = this._isSaving();
         const hasUnsavedChanges = this._hasUnsavedChanges();
-        const confirmationTitle = saving
-            ? i18n.t('auth-manage-dialog.close-confirmation.saving-title')
-            : hasUnsavedChanges
-              ? i18n.t('auth-manage-dialog.close-confirmation.title')
-              : i18n.t('auth-manage-dialog.close-confirmation.saved-title');
-        const confirmationDescription = saving
-            ? i18n.t('auth-manage-dialog.close-confirmation.saving-description')
-            : hasUnsavedChanges
-              ? i18n.t('auth-manage-dialog.close-confirmation.description')
-              : i18n.t('auth-manage-dialog.close-confirmation.saved-description');
+
         return html`
             <div class="footer-actions" ?hidden="${this._showCloseConfirmation}">
                 <dbp-button
@@ -2396,8 +2387,6 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                               class="close-confirmation"
                               aria-labelledby="close-confirmation-title"
                               aria-describedby="close-confirmation-description">
-                              <h3 id="close-confirmation-title">${confirmationTitle}</h3>
-                              <p id="close-confirmation-description">${confirmationDescription}</p>
                               <div class="close-confirmation-actions">
                                   <dbp-button
                                       ${ref(this.keepEditingButtonRef)}
@@ -2437,6 +2426,18 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
 
     render() {
         const i18n = this._i18n;
+        const saving = this._isSaving();
+        const hasUnsavedChanges = this._hasUnsavedChanges();
+        const confirmationTitle = saving
+            ? i18n.t('auth-manage-dialog.close-confirmation.saving-title')
+            : hasUnsavedChanges
+              ? i18n.t('auth-manage-dialog.close-confirmation.title')
+              : i18n.t('auth-manage-dialog.close-confirmation.saved-title');
+        const confirmationDescription = saving
+            ? i18n.t('auth-manage-dialog.close-confirmation.saving-description')
+            : hasUnsavedChanges
+              ? i18n.t('auth-manage-dialog.close-confirmation.description')
+              : i18n.t('auth-manage-dialog.close-confirmation.saved-description');
 
         return html`
             <dbp-modal
@@ -2469,9 +2470,22 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                 </div>
                 <div slot="content">
                     <div
-                        class="main-content ${classMap({'close-confirmation': this._showCloseConfirmation})}"
-                        ?inert="${this._showCloseConfirmation}">
-                        <div class="add-resource-container">
+                        class="main-content ${classMap({'close-confirmation': this._showCloseConfirmation})}">
+                        ${
+                            this._showCloseConfirmation
+                                ? html`
+                                      <div class="close-confirmation-warning">
+                                          <h3 id="close-confirmation-title">
+                                              ${confirmationTitle}
+                                          </h3>
+                                          <p id="close-confirmation-description">
+                                              ${confirmationDescription}
+                                          </p>
+                                      </div>
+                                  `
+                                : ''
+                        }
+                        <div class="add-resource-container" ?inert="${this._showCloseConfirmation}">
                             <dbp-authorization-subject-select
                                 ${ref(this.subjectSelectorRef)}
                                 id="resource-select"
@@ -2516,7 +2530,9 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                                 </div>
                             </div>
                         </div>
-                        <div class="grants-list-container">${this.renderGrantHolders()}</div>
+                        <div class="grants-list-container" ?inert="${this._showCloseConfirmation}">
+                            ${this.renderGrantHolders()}
+                        </div>
                     </div>
                 </div>
                 ${this.renderRolesSidePanel()}
