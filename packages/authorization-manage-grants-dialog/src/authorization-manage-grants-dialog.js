@@ -1016,6 +1016,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                 if (existingHolderElement) {
                     void this._scrollToAndHighlightExistingHolder(existingHolderElement);
                 }
+                this._notify('auth-manage-dialog.notifications.subject-already-added', 'warning');
             } else {
                 // Add the new subject to the draft grant holders list.
                 let subject = toCompactSubject(selectedSubject, selectedHolderIdentity.type);
@@ -1788,6 +1789,24 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
     /**
      * Shows a success notification in the dialog.
      * @param {string} bodyKey - Translation key of the message.
+     * @param {string} type - Type of the notification, e.g., 'success', 'warning', 'danger'.
+     * @param {Record<string, string>} [values] - Interpolation values of the message.
+     * @returns {void}
+     */
+    _notify(bodyKey, type, values = {}) {
+        const titleKey = `auth-manage-dialog.notifications.${type}-title`;
+        sendNotification({
+            summary: this._i18n.t(titleKey),
+            body: this._i18n.t(bodyKey, values),
+            type: type,
+            targetNotificationId: 'auth-manage-dialog-notification',
+            timeout: type === 'danger' ? 0 : 5,
+        });
+    }
+
+    /**
+     * Shows a success notification in the dialog.
+     * @param {string} bodyKey - Translation key of the message.
      * @param {Record<string, string>} [values] - Interpolation values of the message.
      * @returns {void}
      */
@@ -1796,6 +1815,22 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
             summary: this._i18n.t('auth-manage-dialog.notifications.success-title'),
             body: this._i18n.t(bodyKey, values),
             type: 'success',
+            targetNotificationId: 'auth-manage-dialog-notification',
+            timeout: 5,
+        });
+    }
+
+    /**
+     * Shows a warning notification in the dialog.
+     * @param {string} bodyKey - Translation key of the message.
+     * @param {Record<string, string>} [values] - Interpolation values of the message.
+     * @returns {void}
+     */
+    _notifyWarning(bodyKey, values = {}) {
+        sendNotification({
+            summary: this._i18n.t('auth-manage-dialog.notifications.warning-title'),
+            body: this._i18n.t(bodyKey, values),
+            type: 'warning',
             targetNotificationId: 'auth-manage-dialog-notification',
             timeout: 5,
         });
@@ -1878,33 +1913,35 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         const hasNoRolesLeft = availableRoles.length <= 1;
         const selectedRoleIdentifier = pendingChange?.roleIdentifier ?? currentRole['@id'];
         return html`
-            <select
-                class="role-grant-name-selector"
-                id="${grant.identifier}-role-select"
-                ?disabled="${!isChangeable || hasNoRolesLeft || pendingChange?.markedToDelete || this._isHolderEditingDisabled(holder.key)}"
-                title="${
-                    !isChangeable
-                        ? this._i18n.t('auth-manage-dialog.role-select-disabled-title')
-                        : hasNoRolesLeft
-                          ? this._i18n.t('auth-manage-dialog.role-select-no-roles-left-title')
-                          : pendingChange
-                            ? this._i18n.t('auth-manage-dialog.role-change-pending-title')
-                            : ''
-                }"
-                @change="${(event) => this.handleRoleSelectChange(event, holder.key, grant)}"
-                aria-label="${this._i18n.t('auth-manage-dialog.role-select-label', {holder: holderName})}">
-                ${repeat(
-                    availableRoles,
-                    (role) => role['@id'],
-                    (role) => html`
-                        <option
-                            value="${role['@id']}"
-                            ?selected="${role['@id'] === selectedRoleIdentifier}">
-                            ${getRoleName(role, this.lang)}
-                        </option>
-                    `,
-                )}
-            </select>
+            <div class="role-grant-name-selector-wrapper">
+                <select
+                    class="role-grant-name-selector"
+                    id="${grant.identifier}-role-select"
+                    ?disabled="${!isChangeable || hasNoRolesLeft || pendingChange?.markedToDelete || this._isHolderEditingDisabled(holder.key)}"
+                    title="${
+                        !isChangeable
+                            ? this._i18n.t('auth-manage-dialog.role-select-disabled-title')
+                            : hasNoRolesLeft
+                              ? this._i18n.t('auth-manage-dialog.role-select-no-roles-left-title')
+                              : pendingChange
+                                ? this._i18n.t('auth-manage-dialog.role-change-pending-title')
+                                : ''
+                    }"
+                    @change="${(event) => this.handleRoleSelectChange(event, holder.key, grant)}"
+                    aria-label="${this._i18n.t('auth-manage-dialog.role-select-label', {holder: holderName})}">
+                    ${repeat(
+                        availableRoles,
+                        (role) => role['@id'],
+                        (role) => html`
+                            <option
+                                value="${role['@id']}"
+                                ?selected="${role['@id'] === selectedRoleIdentifier}">
+                                ${getRoleName(role, this.lang)}
+                            </option>
+                        `,
+                    )}
+                </select>
+            </div>
         `;
     }
 
@@ -1942,11 +1979,9 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                         .checked="${pendingChange?.shareable ?? Boolean(grant['shareable'])}"
                         title="${this._i18n.t('auth-manage-dialog.shareable-role-checkbox-title', {
                             role: roleName,
-                            holder: holderName,
                         })}"
                         aria-label="${this._i18n.t('auth-manage-dialog.shareable-role-label', {
                             role: roleName,
-                            holder: holderName,
                         })}"
                         @change="${(event) => this.handleGrantShareableChange(event, holder.key, grant)}" />
                 </label>
@@ -2022,6 +2057,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                 </label>
                 <dbp-icon-button
                     icon-name="trash"
+                    class="delete-role-button"
                     ?disabled="${this._isHolderEditingDisabled(holderKey)}"
                     aria-label="${deleteLabel}"
                     title="${deleteLabel}"
@@ -2096,7 +2132,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                             name="${GRANT_HOLDER_ICONS[holder.type]}"
                             class="holder-type-icon"
                             aria-hidden="true"></dbp-icon>
-                        <h3 class="grant-holder-name">${isPerson ? `${name}:` : name}</h3>
+                        <h3 class="grant-holder-name">${name}</h3>
                     </div>
                     ${
                         email
@@ -2227,6 +2263,27 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         `;
     }
 
+    renderRolePanelDescription() {
+        let panelDescription;
+
+        switch (this._getResourceKind()) {
+            case RESOURCE_KIND_SUBMISSION:
+                panelDescription = this._i18n.t(
+                    'auth-manage-dialog.roles-panel.description-submission',
+                );
+                break;
+            case RESOURCE_KIND_SUBMISSIONS:
+                panelDescription = this._i18n.t(
+                    'auth-manage-dialog.roles-panel.description-submissions',
+                );
+                break;
+            default:
+                panelDescription = this._i18n.t('auth-manage-dialog.roles-panel.description-form');
+        }
+
+        return panelDescription;
+    }
+
     /**
      * Renders the action object for a given role.
      * @param {string} actionName
@@ -2304,6 +2361,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                         ${i18n.t('auth-manage-dialog.roles-panel.title')}
                     </h3>
                 </div>
+                <p class="roles-panel-description">${this.renderRolePanelDescription()}</p>
                 <div class="roles-container">
                     ${
                         sortedRoles.length > 0
@@ -2314,36 +2372,39 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                                               <div class="role-item">
                                                   <h4 class="role-name">
                                                       ${getRoleName(role, this.lang)}
-                                                      <span class="role-can">
-                                                          ${i18n.t('auth-manage-dialog.roles-panel.role-can')}
-                                                      </span>
                                                   </h4>
 
                                                   <ul class="role-description">
                                                       ${
-                                                          getRoleActions(role, this.lang).length > 0
-                                                              ? getRoleActions(role, this.lang).map(
-                                                                    (actionName) => {
-                                                                        return html`
-                                                                            <li class="role-action">
-                                                                                ${this.renderRoleActionDescription(actionName)}
-                                                                            </li>
-                                                                        `;
-                                                                    },
-                                                                )
+                                                          getRoleActions(
+                                                              role,
+                                                              this.lang,
+                                                              this.resourceType,
+                                                          ).length > 0
+                                                              ? getRoleActions(
+                                                                    role,
+                                                                    this.lang,
+                                                                    this.resourceType,
+                                                                ).map((actionName) => {
+                                                                    return html`
+                                                                        <li class="role-action">
+                                                                            ${actionName}
+                                                                        </li>
+                                                                    `;
+                                                                })
                                                               : ''
                                                       }
                                                   </ul>
                                               </div>
                                           `;
                                       })}
-                                      <h4 class="role-shareable">
-                                          ${i18n.t('auth-manage-dialog.roles-panel.reshareable-roles-title')}
-                                      </h4>
-                                      <p class="shareable-role-info">
-                                          ${i18n.t('auth-manage-dialog.roles-panel.reshareable-roles-description')}
-                                      </p>
                                   </div>
+                                  <h4 class="role-shareable">
+                                      ${i18n.t('auth-manage-dialog.roles-panel.reshareable-roles-title')}
+                                  </h4>
+                                  <p class="shareable-role-info">
+                                      ${i18n.t('auth-manage-dialog.roles-panel.reshareable-roles-description')}
+                                  </p>
                               `
                             : html`
                                   <p class="roles-empty-state">
@@ -2465,6 +2526,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                 @dbp-modal-info-panel-toggled="${this._handleInfoPanelToggled}"
                 class="modal--manage-grants ${classMap({'close-confirmation': this._showCloseConfirmation})}"
                 info-panel
+                subscribe="lang"
                 title="${this.modalTitle}">
                 <div slot="title">
                     <h2 class="modal-title" id="modal-title">${this.modalTitle}</h2>

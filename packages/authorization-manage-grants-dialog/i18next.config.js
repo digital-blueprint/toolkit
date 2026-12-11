@@ -7,7 +7,14 @@ export default defineConfig({
         output: 'src/i18n/{{language}}/{{namespace}}.json',
         defaultNS: 'translation',
         // The notification helpers take a translation key as their first argument.
-        functions: ['t', '*.t', '*._notifySuccess', '*._notifyError'],
+        functions: [
+            't',
+            '*.t',
+            '*._notify',
+            '*._notifySuccess',
+            '*._notifyError',
+            '*._notifyWarning',
+        ],
         indentation: 4,
     },
 });

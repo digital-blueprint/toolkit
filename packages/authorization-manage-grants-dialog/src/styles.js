@@ -1,4 +1,5 @@
-import {css} from 'lit';
+import {css, unsafeCSS} from 'lit';
+import {getIconSVGURL} from '@dbp-toolkit/common/src/icon.js';
 
 /**
  * @returns {import('lit').CSSResult}
@@ -29,6 +30,19 @@ export function getAuthorizationManageGrantsDialogCSS() {
         select:not(.select),
         .dropdown-menu {
             background-size: 1em;
+            background: none;
+        }
+
+        select,
+        input[type='checkbox'] {
+            cursor: pointer;
+            background-color: var(--dbp-background);
+            color: var(--dbp-content);
+        }
+
+        select[disabled],
+        input[type='checkbox'][disabled] {
+            cursor: not-allowed;
         }
 
         .header h3 {
@@ -114,6 +128,10 @@ export function getAuthorizationManageGrantsDialogCSS() {
 
         .info-panel-title {
             margin-left: -1.25em;
+        }
+
+        .roles-panel-description {
+            margin-bottom: 1em;
         }
 
         .role-list {
@@ -292,26 +310,84 @@ export function getAuthorizationManageGrantsDialogCSS() {
             position: relative;
         }
 
+        .role-grant-row dbp-icon-button {
+            height: 100%;
+        }
+
+        .role-grant-row.marked-to-delete dbp-icon-button {
+            background-color: var(--dbp-background);
+        }
+
         .unsaved-role-row {
-            background-color: var(--dbp-selected);
+            /*background-color: var(--dbp-selected);*/
+            background: linear-gradient(to right, var(--dbp-selected) 91%, white 91% 100%);
+            background: linear-gradient(
+                to right,
+                var(--dbp-selected) calc(100% - 40px),
+                var(--dbp-background) calc(100% - 40px) 100%
+            );
+        }
+
+        .unsaved-role-row select {
+            background: var(--dbp-selected);
+            color: #222120;
+            border-color: #222120;
         }
 
         .role-grant-row.marked-to-delete:after {
             content: '';
             display: block;
-            height: 1px;
-            width: calc(100% - 40px);
-            background: var(--dbp-content);
+            height: 2px;
+            width: calc(100% - 40px - 1em);
+            left: 0.5em;
+            /*width: calc(100% - 40px);*/
+            background: #181818;
+            opacity: 0.5;
             position: absolute;
-            top: 50%;
+            top: calc(50% - 1px);
             pointer-events: none;
         }
 
-        .role-grant-name-selector {
+        .role-grant-name-selector-wrapper {
             overflow-wrap: anywhere;
-            height: 40px;
             max-width: 250px;
-            padding: 0 0.5em;
+            position: relative;
+        }
+
+        .role-grant-name-selector-wrapper:after {
+            content: '';
+            width: 1em;
+            height: 1em;
+            display: block;
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            right: 0.5em;
+            background-color: var(--dbp-content);
+            mask: url('${unsafeCSS(getIconSVGURL('chevron-down'))}') center / contain no-repeat;
+            -webkit-mask: url('${unsafeCSS(getIconSVGURL('chevron-down'))}') center / contain
+                no-repeat;
+            pointer-events: none;
+        }
+
+        .role-grant-name-selector-wrapper select {
+            height: 40px;
+        }
+
+        .role-grant-name-selector-wrapper:has(select:open)::after {
+            transform: translateY(-50%) rotate(180deg);
+        }
+
+        .role-grant-name-selector {
+            width: 100%;
+            height: 100%;
+            padding: 0 1em;
+            max-width: calc(250px - 2em);
+        }
+
+        .role-grant-name-selector option {
+            background-color: var(--dbp-background);
+            color: var(--dbp-content);
         }
 
         .role-grant-shareable {
@@ -340,6 +416,10 @@ export function getAuthorizationManageGrantsDialogCSS() {
 
             .role-grant-shareable span {
                 display: none;
+            }
+
+            .role-grant-row.marked-to-delete:after {
+                width: calc(100% - 1em - 2.5em);
             }
         }
     `;

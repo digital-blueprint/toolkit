@@ -66,14 +66,17 @@ export function getRoleName(role, lang) {
  * Returns the role actions a role has in the given language.
  * @param {RoleDefinition} role - Role definition with its actions.
  * @param {string} lang - Language tag of the current language.
+ * @param {number} actionType - The type of action to filter by.
  * @returns {string[]} The role actions, or undefined if none are found.
  */
-export function getRoleActions(role, lang) {
-    return (role.roleActions ?? []).flatMap((action) =>
-        (action?.availableResourceClassAction?.names ?? [])
-            .filter((actionName) => actionName.languageTag === lang)
-            .map((actionName) => actionName.name),
-    );
+export function getRoleActions(role, lang, actionType) {
+    return (role.roleActions ?? [])
+        .filter((action) => action?.availableResourceClassAction?.actionType === actionType)
+        .flatMap((action) =>
+            (action?.availableResourceClassAction?.names ?? [])
+                .filter((actionName) => actionName.languageTag === lang)
+                .map((actionName) => actionName.name),
+        );
 }
 
 /**

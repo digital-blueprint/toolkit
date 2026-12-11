@@ -5,7 +5,7 @@
             "add-role-no-more-roles-title": "Es sind keine Rollen mehr verfügbar",
             "add-role-select-role-title": "Bitte wählen Sie eine Rolle aus, bevor Sie eine weitere hinzufügen",
             "add-subject-button-label": "Person oder Gruppe hinzufügen",
-            "close-button-label": "Schließen",
+            "close-button-label": "Abbrechen",
             "delete-draft-role": "Neue Rolle für {{holder}} löschen",
             "delete-role": "Rolle {{role}} für {{holder}} löschen",
             "hide-roles-button-label": "Rollen ausblenden",
@@ -16,7 +16,7 @@
             "save-holder-roles-button-disabled-title": "Nichts zu speichern",
             "save-holder-roles-button-label": "Speichern",
             "save-holder-roles-button-select-role-title": "Bitte wählen Sie eine Rolle aus, bevor Sie speichern",
-            "save-roles-button-label": "Alle speichern",
+            "save-roles-button-label": "Speichern und schließen",
             "show-roles-button-label": "Rollen anzeigen",
             "undo-delete-role": "Löschen der Rolle {{role}} für {{holder}} rückgängig machen"
         },
@@ -67,8 +67,10 @@
             "role-deleted-successfully": "Rolle \"{{roleName}}\" für {{holderName}} gelöscht",
             "role-saved-successfully": "Rolle \"{{roleName}}\" für {{holderName}} gespeichert",
             "role-updated-successfully": "Rolle \"{{roleName}}\" für {{holderName}} wurde aktualisiert",
+            "subject-already-added": "Dieser Benutzer wurde bereits hinzugefügt",
             "success-title": "Erfolg",
-            "unsupported-subject-type": "Der ausgewählte Subjekttyp wird nicht unterstützt."
+            "unsupported-subject-type": "Der ausgewählte Subjekttyp wird nicht unterstützt.",
+            "warning-title": "Warnung"
         },
         "role-change-pending-title": "Die Änderung wird beim Speichern übernommen",
         "role-select-disabled-title": "Sie dürfen diese Rolle nicht ändern",
@@ -76,18 +78,20 @@
         "role-select-no-roles-left-title": "Es sind keine Rollen mehr verfügbar",
         "role-select-placeholder": "-- Rolle auswählen --",
         "roles-panel": {
+            "description-form": "Die aufgeführten Rollen sind berechtigt, die folgenden Aktionen mit diesem Formular auszuführen.",
+            "description-submission": "Die aufgeführten Rollen sind berechtigt, die folgenden Aktionen mit dieser Einreichung auszuführen.",
+            "description-submissions": "Die aufgeführten Rollen sind berechtigt, die folgenden Aktionen mit diesen Einreichungen auszuführen.",
             "empty-state-label": "Es sind keine Rollen vorhanden",
             "reshareable-roles-description": "Wenn das Kontrollkästchen aktiviert ist, kann die Rolle weitergegeben werden. Benutzerinnen und Benutzer können dann dieselbe Rolle auch anderen Personen oder Gruppen zuweisen.",
             "reshareable-roles-title": "Weitergebbare Rolle",
             "role-action-object-form": "dieses Formular {{action}}",
             "role-action-object-submission": "diese Einreichung {{action}}",
             "role-action-object-submissions": "alle Einreichungen {{action}}",
-            "role-can": "kann",
             "title": "Rollenbeschreibung"
         },
         "shareable-column-label": "Weitergabbare Rolle",
-        "shareable-role-checkbox-title": "Rolle {{role}} mit {{holder}} teilen",
-        "shareable-role-label": "Weitergebbare Rolle {{role}} für {{holder}}",
+        "shareable-role-checkbox-title": "Rollen {{role}} teilbar machen",
+        "shareable-role-label": "Rollen {{role}} Weitergebbare machen",
         "subject-select-placeholder": "Nach einer Person oder Gruppe suchen",
         "subject-types": {
             "dynamic-user-group": "Dynamische Benutzergruppe",

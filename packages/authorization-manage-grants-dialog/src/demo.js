@@ -222,6 +222,13 @@ export class AuthorizationManageGrantsDialogDemo extends AuthMixin(
                         background-size: 1em;
                     }
 
+                    select,
+                    input[type='checkbox'] {
+                        cursor: pointer;
+                        background-color: var(--dbp-background);
+                        color: var(--dbp-content);
+                    }
+
                     .preselect-fixed-resource {
                         margin: 1em 0;
                         display: block;

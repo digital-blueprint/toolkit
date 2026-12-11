@@ -12,7 +12,10 @@
  *     roleNames?: Array<{languageTag: string, name: string}>,
  *     roleActions?: Array<{
  *         availableResourceClassAction?: {
- *             names?: Array<{languageTag: string, name: string}>
+ *              names?: Array<{languageTag: string, name: string}>
+ *              resourceClass: string,
+ *      		action: string,
+ *      		actionType: number,
  *         }
  *     }>
  * }} RoleDefinition
