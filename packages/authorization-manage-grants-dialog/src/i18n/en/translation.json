@@ -14,10 +14,8 @@
             "save-all-saving-title": "Please wait until saving has finished",
             "save-all-select-role-title": "Please select a role in every new row before saving all",
             "save-holder-roles-button-disabled-title": "Nothing to save",
-            "save-holder-roles-button-label": "Save",
-            "save-holder-roles-button-select-role-title": "Please select a role before saving",
-            "save-roles-button-label": "Save and close",
-            "show-roles-button-label": "Show roles",
+            "save-roles-button-label": "Save all",
+            "show-roles-button-label": "Roles",
             "undo-delete-role": "Undo deletion of role \"{{role}}\" for {{holder}}"
         },
         "close-confirmation": {

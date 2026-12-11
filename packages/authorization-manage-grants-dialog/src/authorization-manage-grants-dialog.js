@@ -1101,41 +1101,6 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
     }
 
     /**
-     * Save all pending changes and draft roles of a specific holder.
-     * Refreshes the grant holders after saving, so the UI reflects the changes.
-     * @param {string} holderKey - The key of the holder.
-     * @returns {Promise<void>}
-     */
-    async handleSaveHolderRolesButtonClick(holderKey) {
-        const draftRoles = this.draftRoleGrants.get(holderKey) ?? [];
-        const pendingChanges = this.pendingGrantChanges.get(holderKey) ?? [];
-        // Nothing to save, or a previous click of the same button is still running.
-        if (this._isSaveDisabled(holderKey)) {
-            return;
-        }
-
-        /** @type {GrantHolder|DraftGrantHolder|undefined} */
-        const holder = this.grantHolders.get(holderKey) ?? this.draftGrantHolders.get(holderKey);
-        if (!holder) {
-            console.warn('No holder found for key', holderKey);
-            return;
-        }
-
-        // Marks the holder as saving, so the save button is disabled until the requests finished.
-        this._savingHolderKeys = new Set(this._savingHolderKeys).add(holderKey);
-
-        try {
-            await this._saveHolderRoles(holder, pendingChanges, draftRoles);
-            // Reload the grant holders to reflect the changes in the UI.
-            await this._reloadGrantHolders();
-        } finally {
-            const savingHolderKeys = new Set(this._savingHolderKeys);
-            savingHolderKeys.delete(holderKey);
-            this._savingHolderKeys = savingHolderKeys;
-        }
-    }
-
-    /**
      * Saves captured pending work without managing locks or reloading.
      * @param {GrantHolder|DraftGrantHolder} holder - Holder whose roles are being saved.
      * @param {PendingGrantChange[]} pendingChanges - Pending edits and deletions.
@@ -1869,25 +1834,6 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
     }
 
     /**
-     * Gets the title for the "Save Holder Roles" button based on the holder's state.
-     * @param {string} holderKey - Key of the holder.
-     * @returns {string} The title for the "Save Holder Roles" button.
-     */
-    _getSaveHolderRolesButtonTitle(holderKey) {
-        if (this._hasIncompleteDraftRole(holderKey)) {
-            return this._i18n.t(
-                'auth-manage-dialog.buttons.save-holder-roles-button-select-role-title',
-            );
-        }
-        if (this._isSaveDisabled(holderKey)) {
-            return this._i18n.t(
-                'auth-manage-dialog.buttons.save-holder-roles-button-disabled-title',
-            );
-        }
-        return '';
-    }
-
-    /**
      * Renders the roles a saved grant can be changed to, with its current role selected.
      * @param {RoleGrant} grant - Compact role grant.
      * @param {GrantHolder} holder - Holder of the grant.
@@ -2016,31 +1962,35 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         const hasNoRolesLeft = availableRoles.length === 0;
         return html`
             <li class="role-grant-row draft-role-grant-row unsaved-role-row">
-                <select
-                    class="role-grant-name-selector"
-                    id="${grant.clientIdentifier}-role-select"
-                    ?disabled="${hasNoRolesLeft || this._isHolderEditingDisabled(holderKey)}"
-                    title="${
-                        hasNoRolesLeft
-                            ? this._i18n.t('auth-manage-dialog.role-select-no-roles-left-title')
-                            : ''
-                    }"
-                    aria-label="${this._i18n.t('auth-manage-dialog.role-select-label', {
-                        holder: holderName,
-                    })}"
-                    .value="${grant.roleIdentifier ?? ''}"
-                    @change="${(event) => this.handleDraftRoleSelectChange(event, grant, holderKey)}">
-                    <option value="">
-                        ${this._i18n.t('auth-manage-dialog.role-select-placeholder')}
-                    </option>
-                    ${repeat(
-                        availableRoles,
-                        (role) => role['@id'],
-                        (role) => html`
-                            <option value="${role['@id']}">${getRoleName(role, this.lang)}</option>
-                        `,
-                    )}
-                </select>
+                <div class="role-grant-name-selector-wrapper">
+                    <select
+                        class="role-grant-name-selector"
+                        id="${grant.clientIdentifier}-role-select"
+                        ?disabled="${hasNoRolesLeft || this._isHolderEditingDisabled(holderKey)}"
+                        title="${
+                            hasNoRolesLeft
+                                ? this._i18n.t('auth-manage-dialog.role-select-no-roles-left-title')
+                                : ''
+                        }"
+                        aria-label="${this._i18n.t('auth-manage-dialog.role-select-label', {
+                            holder: holderName,
+                        })}"
+                        .value="${grant.roleIdentifier ?? ''}"
+                        @change="${(event) => this.handleDraftRoleSelectChange(event, grant, holderKey)}">
+                        <option value="">
+                            ${this._i18n.t('auth-manage-dialog.role-select-placeholder')}
+                        </option>
+                        ${repeat(
+                            availableRoles,
+                            (role) => role['@id'],
+                            (role) => html`
+                                <option value="${role['@id']}">
+                                    ${getRoleName(role, this.lang)}
+                                </option>
+                            `,
+                        )}
+                    </select>
+                </div>
                 <label class="role-grant-shareable">
                     <input
                         type="checkbox"
@@ -2194,16 +2144,6 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                     @click="${() => this.handleAddRoleButtonClick(holder.key)}">
                     <dbp-icon name="plus" aria-hidden="true"></dbp-icon>
                     ${this._i18n.t('auth-manage-dialog.buttons.add-role')}
-                </dbp-button>
-                <dbp-button
-                    type="is-primary"
-                    class="save-holder-roles-button"
-                    no-spinner-on-click
-                    ?disabled="${this._isSaveDisabled(holder.key)}"
-                    title="${this._getSaveHolderRolesButtonTitle(holder.key)}"
-                    @click="${() => this.handleSaveHolderRolesButtonClick(holder.key)}">
-                    <dbp-icon name="save" aria-hidden="true"></dbp-icon>
-                    ${this._i18n.t('auth-manage-dialog.buttons.save-holder-roles-button-label')}
                 </dbp-button>
             </div>
         `;
@@ -2570,23 +2510,28 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                                     <dbp-icon name="plus"></dbp-icon>
                                     ${i18n.t('auth-manage-dialog.buttons.add-subject-button-label')}
                                 </dbp-button>
-                                <dbp-button
-                                    id="show-roles-button"
-                                    class="show-roles-button"
-                                    no-spinner-on-click
-                                    aria-expanded="${this.rolesPanelExpanded}"
-                                    @click="${this.handleShowRolesButtonClick}">
-                                    ${
-                                        this.rolesPanelExpanded
-                                            ? i18n.t(
-                                                  'auth-manage-dialog.buttons.hide-roles-button-label',
-                                              )
-                                            : i18n.t(
-                                                  'auth-manage-dialog.buttons.show-roles-button-label',
-                                              )
-                                    }
-                                    <dbp-icon name="chevron-right"></dbp-icon>
-                                </dbp-button>
+                                <div class="show-roles-button-container">
+                                    <dbp-button
+                                        id="show-roles-button"
+                                        class="show-roles-button"
+                                        no-spinner-on-click
+                                        aria-expanded="${this.rolesPanelExpanded}"
+                                        @click="${this.handleShowRolesButtonClick}">
+                                        <dbp-icon
+                                            name="information-circle"
+                                            aria-hidden="true"></dbp-icon>
+                                        ${
+                                            this.rolesPanelExpanded
+                                                ? i18n.t(
+                                                      'auth-manage-dialog.buttons.hide-roles-button-label',
+                                                  )
+                                                : i18n.t(
+                                                      'auth-manage-dialog.buttons.show-roles-button-label',
+                                                  )
+                                        }
+                                        <dbp-icon name="chevron-right"></dbp-icon>
+                                    </dbp-button>
+                                </div>
                             </div>
                         </div>
                         <div class="grants-list-container">${this.renderGrantHolders()}</div>

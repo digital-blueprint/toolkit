@@ -108,7 +108,7 @@ export function getAuthorizationManageGrantsDialogCSS() {
             gap: 0.5em;
         }
 
-        dbp-icon[name='information-circle'] {
+        .grants-list-placeholder dbp-icon[name='information-circle'] {
             font-size: 1.5em;
             position: static;
         }
@@ -118,8 +118,12 @@ export function getAuthorizationManageGrantsDialogCSS() {
             overflow-y: auto;
         }
 
-        dbp-modal[info-expanded] .show-roles-button dbp-icon {
+        dbp-modal[info-expanded] .show-roles-button dbp-icon[name='chevron-right'] {
             transform: rotate(180deg);
+        }
+
+        dbp-modal[info-expanded] .show-roles-button dbp-icon[name='information-circle'] {
+            font-size: 1.15em;
         }
 
         .roles-panel-title {
@@ -368,6 +372,10 @@ export function getAuthorizationManageGrantsDialogCSS() {
             -webkit-mask: url('${unsafeCSS(getIconSVGURL('chevron-down'))}') center / contain
                 no-repeat;
             pointer-events: none;
+        }
+
+        .unsaved-role-row .role-grant-name-selector-wrapper:after {
+            background-color: #222120;
         }
 
         .role-grant-name-selector-wrapper select {
