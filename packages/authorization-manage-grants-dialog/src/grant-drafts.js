@@ -77,26 +77,6 @@ export function canAddDraftRole({
 }
 
 /**
- * Whether a holder has unsaved state that can be saved. A holder needs at least one draft
- * role row or one unsaved change, and no draft row may be left without a role.
- *
- * @param {Map<string, DraftRoleGrant[]>} draftRoleGrants - Unsaved role rows keyed by holder key.
- * @param {Map<string, PendingGrantChange[]>} pendingGrantChanges - Unsaved changes keyed by holder key.
- * @param {string} holderKey - Key of an existing or draft grant holder.
- * @returns {boolean} Whether the holder can be saved.
- */
-export function isHolderSaveable(draftRoleGrants, pendingGrantChanges, holderKey) {
-    // An incomplete draft row always blocks saving.
-    if (hasIncompleteDraftRole(draftRoleGrants, holderKey)) {
-        return false;
-    }
-    return (
-        holderEntries(draftRoleGrants, holderKey).length > 0 ||
-        holderEntries(pendingGrantChanges, holderKey).length > 0
-    );
-}
-
-/**
  * Whether a holder has a draft role row with no role selected yet. Such a row blocks adding
  * another row and blocks saving the holder.
  *

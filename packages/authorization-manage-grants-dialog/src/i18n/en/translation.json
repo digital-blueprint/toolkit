@@ -11,9 +11,9 @@
             "hide-roles-button-label": "Hide roles",
             "open": "Manage grants",
             "save-all-adding-subject-title": "Please wait until the person or group has been added",
+            "save-all-button-disabled-title": "Nothing to save",
             "save-all-saving-title": "Please wait until saving has finished",
             "save-all-select-role-title": "Please select a role in every new row before saving all",
-            "save-holder-roles-button-disabled-title": "Nothing to save",
             "save-roles-button-label": "Save all",
             "show-roles-button-label": "Roles",
             "undo-delete-role": "Undo deletion of role \"{{role}}\" for {{holder}}"
@@ -78,7 +78,7 @@
         "roles-panel": {
             "description-form": "The listed roles are allowed to perform the following actions with this form.",
             "description-submission": "The listed roles are allowed to perform the following actions with this submission.",
-            "description-submissions": "The listed roles are allowed to perform the following actions with this submissions.",
+            "description-submissions": "The listed roles are allowed to perform the following actions with these submissions.",
             "empty-state-label": "No roles to display",
             "reshareable-roles-description": "If the checkbox is checked, a role is reshareable. Users have then the opportunity to share this exact role with others too.",
             "reshareable-roles-title": "Shareable role",

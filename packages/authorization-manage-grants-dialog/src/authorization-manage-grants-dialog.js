@@ -41,7 +41,6 @@ import {
     getAvailableRoles,
     getPendingGrantChange,
     hasIncompleteDraftRole,
-    isHolderSaveable,
     promoteSavedDraftHolders,
     removeDraftRoleGrant,
     removeGrantFromHolders,
@@ -139,8 +138,6 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         this._resourceDataController = null;
         /** @type {boolean} Mirrors the expanded state of the modal info panel. */
         this.rolesPanelExpanded = false;
-        /** @type {Set<string>} */
-        this._savingHolderKeys = new Set();
         this._savingAllRoles = false;
         /** @type {Intl.Collator|null} */
         this._cachedCollator = null;
@@ -170,7 +167,6 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
             _canCreateIndependentGrants: {state: true},
             pendingGrantChanges: {state: true},
             rolesPanelExpanded: {state: true},
-            _savingHolderKeys: {state: true},
             _savingAllRoles: {state: true},
         };
     }
@@ -338,7 +334,6 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         this.draftGrantHolders = new Map();
         this.draftRoleGrants = new Map();
         this.pendingGrantChanges = new Map();
-        this._savingHolderKeys = new Set();
         this._savingAllRoles = false;
         this._nextDraftRoleIdentifier = 0;
         this.selectedSubject = null;
@@ -1089,7 +1084,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
      * @returns {void}
      */
     handleDeleteDraftRoleButtonClick(holderKey, clientIdentifier) {
-        if (this._isHolderEditingDisabled(holderKey)) return;
+        if (this._isHolderEditingDisabled()) return;
         const remainingDrafts = removeDraftRoleGrant(
             this.draftRoleGrants,
             this.draftGrantHolders,
@@ -1142,7 +1137,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
      * @returns {void}
      */
     handleDeleteRoleButtonClick(holderKey, grant) {
-        if (!isGrantChangeable(grant) || this._isHolderEditingDisabled(holderKey)) {
+        if (!isGrantChangeable(grant) || this._isHolderEditingDisabled()) {
             return;
         }
         this._updatePendingGrantChange(holderKey, grant, {
@@ -1201,7 +1196,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
      * @returns {void}
      */
     handleDraftRoleSelectChange(event, grant, holderKey) {
-        if (this._isHolderEditingDisabled(holderKey)) return;
+        if (this._isHolderEditingDisabled()) return;
         const roleIdentifier = /** @type {HTMLSelectElement} */ (event.target).value;
         this._updateDraftRole(holderKey, grant.clientIdentifier, {
             roleIdentifier: roleIdentifier || null,
@@ -1216,7 +1211,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
      * @returns {void}
      */
     handleDraftShareableChange(event, grant, holderKey) {
-        if (this._isHolderEditingDisabled(holderKey)) return;
+        if (this._isHolderEditingDisabled()) return;
         this._updateDraftRole(holderKey, grant.clientIdentifier, {
             shareable: /** @type {HTMLInputElement} */ (event.target).checked,
         });
@@ -1261,17 +1256,16 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         }
     }
 
-    /** @returns {boolean} Whether any individual or batch save is running. */
+    /** @returns {boolean} Whether a save is running. */
     _isSaving() {
-        return this._savingAllRoles || this._savingHolderKeys.size > 0;
+        return this._savingAllRoles;
     }
 
     /**
-     * @param {string} holderKey - Key of the holder being edited.
-     * @returns {boolean} Whether editing this holder is blocked by a save.
+     * @returns {boolean} Whether editing any holder is blocked by a save.
      */
-    _isHolderEditingDisabled(holderKey) {
-        return this._savingAllRoles || this._savingHolderKeys.has(holderKey);
+    _isHolderEditingDisabled() {
+        return this._savingAllRoles;
     }
 
     /** @returns {string[]} Rendered holders with pending edits, deletions, or new roles. */
@@ -1312,7 +1306,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
             return this._i18n.t('auth-manage-dialog.buttons.save-all-select-role-title');
         }
         return this._getPendingHolderKeys().length === 0
-            ? this._i18n.t('auth-manage-dialog.buttons.save-holder-roles-button-disabled-title')
+            ? this._i18n.t('auth-manage-dialog.buttons.save-all-button-disabled-title')
             : '';
     }
 
@@ -1390,7 +1384,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
      */
     _updatePendingGrantChange(holderKey, grant, changes) {
         if (
-            this._isHolderEditingDisabled(holderKey) ||
+            this._isHolderEditingDisabled() ||
             (!('markedToDelete' in changes) &&
                 this._getPendingGrantChange(holderKey, grant.identifier)?.markedToDelete)
         ) {
@@ -1529,24 +1523,12 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
     }
 
     /**
-     * Determines if the save button for a specific holder should be disabled.
-     * @param {string} holderKey - The key of the holder.
-     * @returns {boolean} Returns true if the save button for the holder should be disabled, false otherwise.
-     */
-    _isSaveDisabled(holderKey) {
-        // Disable the save button if the holder is currently being saved
-        if (this._isHolderEditingDisabled(holderKey)) return true;
-
-        return !isHolderSaveable(this.draftRoleGrants, this.pendingGrantChanges, holderKey);
-    }
-
-    /**
      * Determines if the "Add Role" button for a specific holder should be disabled.
      * @param {string} holderKey - Key of an existing or draft grant holder.
      * @returns {boolean} Whether the "Add Role" button should be disabled.
      */
     _isAddRoleDisabled(holderKey) {
-        if (this._isHolderEditingDisabled(holderKey)) return true;
+        if (this._isHolderEditingDisabled()) return true;
         return !canAddDraftRole({
             roles: this.roles,
             grantHolders: this.grantHolders,
@@ -1863,7 +1845,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                 <select
                     class="role-grant-name-selector"
                     id="${grant.identifier}-role-select"
-                    ?disabled="${!isChangeable || hasNoRolesLeft || pendingChange?.markedToDelete || this._isHolderEditingDisabled(holder.key)}"
+                    ?disabled="${!isChangeable || hasNoRolesLeft || pendingChange?.markedToDelete || this._isHolderEditingDisabled()}"
                     title="${
                         !isChangeable
                             ? this._i18n.t('auth-manage-dialog.role-select-disabled-title')
@@ -1911,7 +1893,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                   role: roleName,
                   holder: holderName,
               });
-        const isSaving = this._isHolderEditingDisabled(holder.key);
+        const isSaving = this._isHolderEditingDisabled();
         // Changing the shareable state replaces the grant, so it needs the delete permission.
         const isChangeable = isGrantChangeable(grant);
         return html`
@@ -1966,7 +1948,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                     <select
                         class="role-grant-name-selector"
                         id="${grant.clientIdentifier}-role-select"
-                        ?disabled="${hasNoRolesLeft || this._isHolderEditingDisabled(holderKey)}"
+                        ?disabled="${hasNoRolesLeft || this._isHolderEditingDisabled()}"
                         title="${
                             hasNoRolesLeft
                                 ? this._i18n.t('auth-manage-dialog.role-select-no-roles-left-title')
@@ -1994,7 +1976,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                 <label class="role-grant-shareable">
                     <input
                         type="checkbox"
-                        ?disabled="${this._isHolderEditingDisabled(holderKey)}"
+                        ?disabled="${this._isHolderEditingDisabled()}"
                         .checked="${grant.shareable}"
                         title="${this._i18n.t('auth-manage-dialog.shareable-role-checkbox-title', {
                             holder: holderName,
@@ -2008,7 +1990,7 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                 <dbp-icon-button
                     icon-name="trash"
                     class="delete-role-button"
-                    ?disabled="${this._isHolderEditingDisabled(holderKey)}"
+                    ?disabled="${this._isHolderEditingDisabled()}"
                     aria-label="${deleteLabel}"
                     title="${deleteLabel}"
                     @click="${() =>
