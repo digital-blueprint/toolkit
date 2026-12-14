@@ -23,8 +23,6 @@ export function getAuthorizationManageGrantsDialogCSS() {
 
             /* Disable the decorative line enabled by full-height-line. */
             --dbp-modal-full-height-line-display: none;
-
-            --delete-row-width: 40px;
         }
 
         select:not(.select),
@@ -238,6 +236,11 @@ export function getAuthorizationManageGrantsDialogCSS() {
             padding-inline: 3px;
         }
 
+        .grant-holders-list {
+            container-name: role-line;
+            container-type: inline-size;
+        }
+
         .grant-holder-section {
             padding-block: 1.5em;
             border-top: 1px solid var(--dbp-content);
@@ -267,10 +270,6 @@ export function getAuthorizationManageGrantsDialogCSS() {
             .grant-holder {
                 flex-direction: column;
                 align-items: flex-start;
-            }
-
-            .grant-shareable-column-label {
-                display: none;
             }
         }
 
@@ -306,11 +305,6 @@ export function getAuthorizationManageGrantsDialogCSS() {
             font-weight: normal;
         }
 
-        .grant-shareable-column-label {
-            /* trash icon + flex gap + checkbox user agent margin */
-            padding-right: calc(var(--delete-row-width) + 1em + 3px);
-        }
-
         .grant-holder-roles {
             list-style: none;
             margin: 0 0 1em;
@@ -320,8 +314,7 @@ export function getAuthorizationManageGrantsDialogCSS() {
         }
 
         .role-grant-row {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) auto auto;
+            display: flex;
             align-items: center;
             gap: 1em;
             position: relative;
@@ -345,6 +338,14 @@ export function getAuthorizationManageGrantsDialogCSS() {
             );
         }
 
+        .role-grant-name-share-container {
+            display: flex;
+            gap: 0.5em;
+            flex-grow: 1;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+
         .unsaved-role-row select {
             background: var(--dbp-selected);
             color: #222120;
@@ -357,7 +358,6 @@ export function getAuthorizationManageGrantsDialogCSS() {
             height: 2px;
             width: calc(100% - 40px - 1em);
             left: 0.5em;
-            /*width: calc(100% - 40px);*/
             background: #181818;
             opacity: 0.5;
             position: absolute;
@@ -367,7 +367,7 @@ export function getAuthorizationManageGrantsDialogCSS() {
 
         .role-grant-name-selector-wrapper {
             overflow-wrap: anywhere;
-            max-width: 250px;
+            flex-basis: 250px;
             position: relative;
         }
 
@@ -415,6 +415,7 @@ export function getAuthorizationManageGrantsDialogCSS() {
             display: flex;
             align-items: center;
             gap: 0.5em;
+            flex-shrink: 0;
             height: 40px;
             padding: 0 0 0 0.4em;
         }
@@ -430,24 +431,81 @@ export function getAuthorizationManageGrantsDialogCSS() {
             /*justify-content: space-between;*/
         }
 
+        @container role-line (width < 550px ) {
+            .grant-holder-section > div {
+                padding-left: 0.5em;
+            }
+
+            .grant-holder-roles > .role-grant-row {
+                padding-left: 0.5em;
+            }
+
+            .role-grant-row {
+                gap: 0;
+            }
+
+            .role-grant-row dbp-icon-button {
+                margin-top: 0.75em;
+            }
+
+            .role-grant-name-share-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .role-grant-name-selector-wrapper {
+                flex-basis: initial;
+                width: calc(100% - 0.5em);
+                padding-top: 0.5em;
+            }
+
+            .role-grant-name-selector-wrapper select {
+                width: 100%;
+                max-width: calc(100% - 2em - 2px);
+            }
+
+            .role-grant-shareable {
+                padding-left: 0;
+                position: relative;
+            }
+
+            .role-grant-row.marked-to-delete:after {
+                display: none;
+            }
+
+            /* select chevron background */
+            .role-grant-name-selector-wrapper:after {
+                right: 1.5em;
+                top: calc(50% + 0.25em);
+            }
+
+            .role-grant-row.marked-to-delete .role-grant-name-selector-wrapper:before,
+            .role-grant-row.marked-to-delete .role-grant-shareable:before {
+                content: '';
+                display: block;
+                height: 2px;
+                width: calc(100% - 1em);
+                left: 0.5em;
+                background: #181818;
+                position: absolute;
+                pointer-events: none;
+            }
+
+            .role-grant-row.marked-to-delete .role-grant-name-selector-wrapper:before {
+                opacity: 1;
+                top: calc(50% - 1px + 0.25em);
+            }
+
+            .role-grant-row.marked-to-delete .role-grant-shareable:before {
+                opacity: 0.35;
+                top: calc(50% - 1px);
+            }
+        }
+
         @media (max-width: 999px) {
             .close-confirmation-warning {
                 bottom: 0;
                 top: initial;
-            }
-        }
-
-        @media (max-width: 600px) {
-            .role-grant-row {
-                gap: 0.5em;
-            }
-
-            .role-grant-shareable span {
-                display: none;
-            }
-
-            .role-grant-row.marked-to-delete:after {
-                width: calc(100% - 1em - 2.5em);
             }
         }
     `;

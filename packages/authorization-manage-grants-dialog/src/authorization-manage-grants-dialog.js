@@ -1899,20 +1899,26 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         return html`
             <li
                 class="role-grant-row ${classMap({'unsaved-role-row': pendingChange !== null, 'marked-to-delete': markedToDelete})}">
-                ${this.renderRoleSelect(grant, holder, pendingChange)}
-                <label class="role-grant-shareable">
-                    <input
-                        type="checkbox"
-                        ?disabled="${!isChangeable || markedToDelete || isSaving}"
-                        .checked="${pendingChange?.shareable ?? Boolean(grant['shareable'])}"
-                        title="${this._i18n.t('auth-manage-dialog.shareable-role-checkbox-title', {
-                            role: roleName,
-                        })}"
-                        aria-label="${this._i18n.t('auth-manage-dialog.shareable-role-label', {
-                            role: roleName,
-                        })}"
-                        @change="${(event) => this.handleGrantShareableChange(event, holder.key, grant)}" />
-                </label>
+                <div class="role-grant-name-share-container">
+                    ${this.renderRoleSelect(grant, holder, pendingChange)}
+                    <label class="role-grant-shareable">
+                        ${this._i18n.t('auth-manage-dialog.shareable-column-label')}
+                        <input
+                            type="checkbox"
+                            ?disabled="${!isChangeable || markedToDelete || isSaving}"
+                            .checked="${pendingChange?.shareable ?? Boolean(grant['shareable'])}"
+                            title="${this._i18n.t(
+                                'auth-manage-dialog.shareable-role-checkbox-title',
+                                {
+                                    role: roleName,
+                                },
+                            )}"
+                            aria-label="${this._i18n.t('auth-manage-dialog.shareable-role-label', {
+                                role: roleName,
+                            })}"
+                            @change="${(event) => this.handleGrantShareableChange(event, holder.key, grant)}" />
+                    </label>
+                </div>
                 <dbp-icon-button
                     icon-name="${markedToDelete ? 'undo' : 'trash'}"
                     class="delete-role-button"
@@ -1944,49 +1950,57 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
         const hasNoRolesLeft = availableRoles.length === 0;
         return html`
             <li class="role-grant-row draft-role-grant-row unsaved-role-row">
-                <div class="role-grant-name-selector-wrapper">
-                    <select
-                        class="role-grant-name-selector"
-                        id="${grant.clientIdentifier}-role-select"
-                        ?disabled="${hasNoRolesLeft || this._isHolderEditingDisabled()}"
-                        title="${
-                            hasNoRolesLeft
-                                ? this._i18n.t('auth-manage-dialog.role-select-no-roles-left-title')
-                                : ''
-                        }"
-                        aria-label="${this._i18n.t('auth-manage-dialog.role-select-label', {
-                            holder: holderName,
-                        })}"
-                        .value="${grant.roleIdentifier ?? ''}"
-                        @change="${(event) => this.handleDraftRoleSelectChange(event, grant, holderKey)}">
-                        <option value="">
-                            ${this._i18n.t('auth-manage-dialog.role-select-placeholder')}
-                        </option>
-                        ${repeat(
-                            availableRoles,
-                            (role) => role['@id'],
-                            (role) => html`
-                                <option value="${role['@id']}">
-                                    ${getRoleName(role, this.lang)}
-                                </option>
-                            `,
-                        )}
-                    </select>
+                <div class="role-grant-name-share-container">
+                    <div class="role-grant-name-selector-wrapper">
+                        <select
+                            class="role-grant-name-selector"
+                            id="${grant.clientIdentifier}-role-select"
+                            ?disabled="${hasNoRolesLeft || this._isHolderEditingDisabled()}"
+                            title="${
+                                hasNoRolesLeft
+                                    ? this._i18n.t(
+                                          'auth-manage-dialog.role-select-no-roles-left-title',
+                                      )
+                                    : ''
+                            }"
+                            aria-label="${this._i18n.t('auth-manage-dialog.role-select-label', {
+                                holder: holderName,
+                            })}"
+                            .value="${grant.roleIdentifier ?? ''}"
+                            @change="${(event) => this.handleDraftRoleSelectChange(event, grant, holderKey)}">
+                            <option value="">
+                                ${this._i18n.t('auth-manage-dialog.role-select-placeholder')}
+                            </option>
+                            ${repeat(
+                                availableRoles,
+                                (role) => role['@id'],
+                                (role) => html`
+                                    <option value="${role['@id']}">
+                                        ${getRoleName(role, this.lang)}
+                                    </option>
+                                `,
+                            )}
+                        </select>
+                    </div>
+                    <label class="role-grant-shareable">
+                        ${this._i18n.t('auth-manage-dialog.shareable-column-label')}
+                        <input
+                            type="checkbox"
+                            ?disabled="${this._isHolderEditingDisabled()}"
+                            .checked="${grant.shareable}"
+                            title="${this._i18n.t(
+                                'auth-manage-dialog.shareable-role-checkbox-title',
+                                {
+                                    holder: holderName,
+                                },
+                            )}"
+                            aria-label="${this._i18n.t(
+                                'auth-manage-dialog.draft-shareable-role-label',
+                                {holder: holderName},
+                            )}"
+                            @change="${(event) => this.handleDraftShareableChange(event, grant, holderKey)}" />
+                    </label>
                 </div>
-                <label class="role-grant-shareable">
-                    <input
-                        type="checkbox"
-                        ?disabled="${this._isHolderEditingDisabled()}"
-                        .checked="${grant.shareable}"
-                        title="${this._i18n.t('auth-manage-dialog.shareable-role-checkbox-title', {
-                            holder: holderName,
-                        })}"
-                        aria-label="${this._i18n.t(
-                            'auth-manage-dialog.draft-shareable-role-label',
-                            {holder: holderName},
-                        )}"
-                        @change="${(event) => this.handleDraftShareableChange(event, grant, holderKey)}" />
-                </label>
                 <dbp-icon-button
                     icon-name="trash"
                     class="delete-role-button"
@@ -2073,9 +2087,6 @@ export class AuthorizationManageGrantsDialog extends AuthMixin(
                               `
                             : ''
                     }
-                </div>
-                <div class="grant-shareable-column-label">
-                    ${this._i18n.t('auth-manage-dialog.shareable-column-label')}
                 </div>
             </div>
         `;

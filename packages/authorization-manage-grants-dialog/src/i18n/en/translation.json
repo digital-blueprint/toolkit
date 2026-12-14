@@ -19,14 +19,14 @@
             "undo-delete-role": "Undo deletion of role \"{{role}}\" for {{holder}}"
         },
         "close-confirmation": {
-            "description": "You have unsaved changes.",
+            "description": "Cancel and discard unsaved changes?",
             "discard-changes": "Discard changes",
             "keep-editing": "Keep editing",
             "saved-description": "All changes have been saved.",
             "saved-title": "Close dialog?",
             "saving-description": "Please wait for saving to finish. Closing cannot undo changes already sent to the server.",
             "saving-title": "Changes are being saved",
-            "title": "Discard unsaved changes?"
+            "title": "You have unsaved changes."
         },
         "demo-error-get-forms": "Could not load forms.",
         "demo-error-title": "Error",

@@ -19,14 +19,14 @@
             "undo-delete-role": "Löschen der Rolle {{role}} für {{holder}} rückgängig machen"
         },
         "close-confirmation": {
-            "description": "Sie haben ungespeicherte Änderungen.",
+            "description": "Änderungen abbrechen und verwerfen?",
             "discard-changes": "Änderungen verwerfen",
             "keep-editing": "Weiter bearbeiten",
             "saved-description": "Alle Änderungen wurden gespeichert.",
             "saved-title": "Dialog schließen?",
             "saving-description": "Bitte warten Sie, bis das Speichern abgeschlossen ist. Bereits an den Server gesendete Änderungen können durch Schließen nicht rückgängig gemacht werden.",
             "saving-title": "Änderungen werden gespeichert",
-            "title": "Ungespeicherte Änderungen verwerfen?"
+            "title": "Sie haben nicht gespeicherte Änderungen."
         },
         "demo-error-get-forms": "Formulare konnten nicht geladen werden.",
         "demo-error-title": "Fehler",
