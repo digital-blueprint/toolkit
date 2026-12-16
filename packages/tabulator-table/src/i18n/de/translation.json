@@ -41,7 +41,7 @@
             "open": "Tabellenkonfiguration",
             "open-description": "Konfigurieren Sie, welche Spalten angezeigt werden sollen",
             "reset": "Zurücksetzen",
-            "save": "Speichern",
+            "save": "Speichern und schließen",
             "show-all": "Alle einblenden",
             "show-column": "{{column}} einblenden",
             "title": "Spalteneinstellungen"

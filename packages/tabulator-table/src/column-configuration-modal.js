@@ -139,7 +139,7 @@ export class ColumnConfigurationModal extends ScopedElementsMixin(DBPLitElement)
                     margin: 0;
                     max-width: 100%;
                     min-width: 0;
-                    padding: 0;
+                    padding: 0 8px 0 0;
                     width: 100%;
                 }
 

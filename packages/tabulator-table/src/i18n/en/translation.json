@@ -41,7 +41,7 @@
             "open": "Table configuration",
             "open-description": "Configure which columns to display",
             "reset": "Reset",
-            "save": "Save",
+            "save": "Save and close",
             "show-all": "Show all",
             "show-column": "Show {{column}}",
             "title": "Column settings"
