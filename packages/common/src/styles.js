@@ -1902,6 +1902,7 @@ export function getNativeModalDialogCSS() {
         }
 
         dialog {
+            box-sizing: border-box;
             min-width: var(--dbp-modal-min-width, 250px);
             max-width: var(--dbp-modal-max-width, 75vw);
             min-height: var(--dbp-modal-min-height, 200px);
@@ -1932,13 +1933,12 @@ export function getNativeModalDialogCSS() {
         :host([info-panel]) .dialog-wrapper {
             display: flex;
         }
-
         .modal-container {
             display: grid;
             height: var(--dbp-modal-container-height, auto);
-            grid-template-columns: 1fr;
-            grid-template-rows: auto 1fr auto;
-            align-items: start;
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: auto minmax(0, 1fr) auto;
+            align-items: stretch;
             min-height: var(--dbp-modal-min-height);
             max-height: var(--dbp-modal-max-height, 90vh);
         }
@@ -2131,13 +2131,13 @@ export function getNativeModalDialogCSS() {
             overflow-y: var(--dbp-modal-content-overflow-y);
             max-height: 100%;
             min-height: var(--dbp-modal-content-min-height, 100%);
-            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
         }
 
         slot[name='content'] {
+            box-sizing: border-box;
             display: block;
             width: 100%;
             height: var(--dbp-modal-content-slot-height, auto);
@@ -2145,6 +2145,7 @@ export function getNativeModalDialogCSS() {
         }
 
         ::slotted([slot='content']) {
+            box-sizing: border-box;
             width: 100%;
             height: var(--dbp-modal-slotted-content-height, auto);
             min-height: var(--dbp-modal-slotted-content-min-height, 0);
@@ -2188,10 +2189,18 @@ export function getNativeModalDialogCSS() {
             background: var(--dbp-modal-title-background);
         }
 
+        slot[name='header'],
+        slot[name='footer'] {
+            box-sizing: border-box;
+            display: block;
+        }
+
         ::slotted([slot='header']) {
+            box-sizing: border-box;
         }
 
         ::slotted([slot='footer']) {
+            box-sizing: border-box;
         }
 
         ::backdrop {
@@ -2209,7 +2218,9 @@ export function getNativeModalDialogCSS() {
 
         @media only screen and (max-width: 490px) {
             dialog {
-                max-width: none;
+                width: 100vw;
+                min-width: min(var(--dbp-modal-min-width, 250px), 100vw);
+                margin-inline: 0;
             }
         }
 

@@ -435,7 +435,7 @@ export class Modal extends LangMixin(ScopedElementsMixin(DBPLitElement), createI
         const i18n = this._i18n;
         const modalContainer = html`
             <div
-                class="modal-container ${this.fullHeightLine ? 'modal-container--full-height-line' : ''}">
+                class="modal-container ${this.fullHeightLine ? 'modal-container--full-height-line' : ''} ${this.stickyFooter ? 'modal-container--sticky-footer' : ''}">
                 <header class="modal-header">
                     <div class="header-top">
                         <slot name="title">
