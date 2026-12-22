@@ -974,9 +974,9 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
             header {
                 grid-area: header;
                 display: grid;
-                grid-template-columns: 50% 0.5em auto;
+                grid-template-columns: 1fr 1fr;
                 grid-template-rows: 60px;
-                grid-template-areas: 'hd1-left hd1-middle hd1-right';
+                grid-template-areas: 'hd1-left hd1-right';
                 width: 100%;
                 margin: 0 auto;
             }
@@ -1012,26 +1012,22 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
                 -webkit-justify-content: space-between;
                 grid-area: hd1-left;
                 text-align: right;
-                padding-right: 20px;
-                padding-left: 15px;
+                padding-right: 0.6em;
+                padding-left: 0.6em;
                 align-items: center;
                 -webkit-align-items: center;
                 gap: 10px;
             }
 
             .hd1-left-menu {
-                display: flex;
-                gap: 10px;
-                justify-self: center;
-                align-self: center;
-                cursor: pointer;
-                padding: 10px 5px;
-                margin: -10px -5px;
-                color: var(--dbp-content);
                 align-items: baseline;
+                color: var(--dbp-content);
                 background: none;
                 border: none;
-                font: inherit;
+            }
+
+            .hd1-left-menu .menu-label {
+                margin-left: 10px;
             }
 
             .hd1-left-menu:focus-visible {
@@ -1042,19 +1038,8 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
             .hd1-left-switches {
                 display: flex;
                 min-width: 60px;
+                height: 30px;
                 justify-content: space-between;
-            }
-
-            header .hd1-middle {
-                grid-area: hd1-middle;
-                background-color: var(--dbp-content);
-                background: linear-gradient(
-                    180deg,
-                    var(--dbp-content) 0%,
-                    var(--dbp-content) 85%,
-                    rgba(0, 0, 0, 0) 90%
-                );
-                width: 0.1em;
             }
 
             header .hd1-right {
@@ -1062,27 +1047,26 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
                 display: flex;
                 justify-content: space-between;
                 -webkit-justify-content: space-between;
-                padding: 0 10px 0 10px;
+                padding: 0 0.6em 0 0.6em;
                 min-width: 0;
                 gap: 15px;
-                align-items: center;
-                -webkit-align-items: center;
-            }
-
-            header .hd1-right-middle-placeholder .auth-button {
-                display: none;
+                align-items: flex-start;
+                -webkit-align-items: flex-start;
+                border-left: 1px solid var(--dbp-content);
             }
 
             header .hd1-right .auth-button {
                 min-width: 0;
                 max-width: 300px;
+                margin-top: 15px;
             }
 
             header .hd1-right .logo {
                 height: 100%;
                 overflow: hidden;
                 flex-grow: 1;
-                margin-top: 25px;
+                margin: 5px 0;
+                max-height: 50px;
             }
 
             .default-logo {
@@ -1129,19 +1113,6 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
                 background-color: var(--dbp-hover-background-color);
                 border-color: var(--dbp-hover-color, var(--dbp-content));
             }
-
-            /* We don't allow inline-svg */
-            /*
-            footer .int-link-external::after {
-                content: "\\00a0\\00a0\\00a0\\00a0";
-                background-image: url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3Ardf%3D%22http%3A%2F%2Fwww.w3.org%2F1999%2F02%2F22-rdf-syntax-ns%23%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20height%3D%225.6842mm%22%20width%3D%225.6873mm%22%20version%3D%221.1%22%20xmlns%3Acc%3D%22http%3A%2F%2Fcreativecommons.org%2Fns%23%22%20xmlns%3Adc%3D%22http%3A%2F%2Fpurl.org%2Fdc%2Felements%2F1.1%2F%22%20viewBox%3D%220%200%2020.151879%2020.141083%22%3E%3Cg%20transform%3D%22translate(-258.5%20-425.15)%22%3E%3Cpath%20style%3D%22stroke-linejoin%3Around%3Bstroke%3A%23000%3Bstroke-linecap%3Around%3Bstroke-width%3A1.2%3Bfill%3Anone%22%20d%3D%22m266.7%20429.59h-7.5029v15.002h15.002v-7.4634%22%2F%3E%3Cpath%20style%3D%22stroke-linejoin%3Around%3Bstroke%3A%23000%3Bstroke-linecap%3Around%3Bstroke-width%3A1.2%3Bfill%3Anone%22%20d%3D%22m262.94%20440.86%2015.002-15.002%22%2F%3E%3Cpath%20style%3D%22stroke-linejoin%3Around%3Bstroke%3A%23000%3Bstroke-linecap%3Around%3Bstroke-width%3A1.2%3Bfill%3Anone%22%20d%3D%22m270.44%20425.86h7.499v7.499%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E');
-                background-size:contain;
-                background-repeat: no-repeat;
-                background-position:center center;
-                margin: 0 0.5% 0 1.5%;
-                font-size:94%;
-            }
-            */
 
             .menu a {
                 padding: 0.3em;
@@ -1256,24 +1227,12 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
                     left: 0%;
                     right: 2rem;
                 }
-
-                header .hd1-right .logo {
-                    margin-top: 15px;
-                }
             }
 
             @media (max-width: 1100px) {
                 .scroll-top-wrapper {
                     left: 90%;
                     transform: translateX(0%);
-                }
-
-                header .hd1-right {
-                    padding-left: 0px;
-                }
-
-                header .hd1-left {
-                    padding-right: 10px;
                 }
 
                 #main,
@@ -1345,12 +1304,13 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
                     opacity: 0.8;
                 }
             }
+
             @media (max-width: 490px) {
                 header {
                     z-index: 2500;
-                    grid-template-columns: 1fr 1fr 1fr;
-                    gap: 12px;
-                    grid-template-rows: 50px;
+                    grid-template-columns: 75px 2fr;
+                    gap: 0;
+                    grid-template-rows: 60px;
                 }
 
                 .mobile-menu ul.menu {
@@ -1358,48 +1318,42 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
                     z-index: 1000;
                     top: 3rem;
                 }
-                header .hd1-middle {
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
-                    background: none;
-                    width: auto;
+
+                header .hd1-left {
+                    padding-right: 0;
                 }
 
                 header .hd1-right {
-                    padding-bottom: 5px;
+                    border-left: none 0;
+                    padding-left: 0;
+                }
+
+                header .hd1-right .auth-button {
+                    margin-inline: auto;
                 }
 
                 header .hd1-right .logo {
                     height: 100%;
-                    margin-top: 10px;
+                    flex-grow: 0;
+                    flex-shrink: 0;
+                    width: 75px;
                 }
 
-                header .hd1-right .auth-button {
-                    display: none;
-                }
-                header .hd1-right-middle-placeholder {
-                    position: relative;
-                }
-                header .hd1-right-middle-placeholder .auth-button {
-                    display: block;
-                }
                 .hd1-left-switches {
                     display: none;
                 }
+
                 .hd1-left-switches-aside {
                     display: block;
                 }
+
                 .menu-label {
                     position: absolute;
-                    width: 1px;
-                    height: 1px;
-                    padding: 0;
-                    margin: -1px;
                     overflow: hidden;
                     clip: rect(0, 0, 0, 0);
-                    white-space: nowrap;
-                    border: 0;
+                    width: 1px;
+                    height: 1px;
+                    word-wrap: normal;
                 }
             }
 
@@ -1696,16 +1650,8 @@ export class AppShell extends LangMixin(ScopedElementsMixin(DBPLitElement), crea
                                         lang="${this.lang}"></dbp-theme-switcher>
                                     <dbp-language-select
                                         id="lang-select"
+                                        class="lang-select"
                                         lang="${this.lang}"></dbp-language-select>
-                                </div>
-                            </div>
-                            <div class="hd1-middle">
-                                <div class="hd1-right-middle-placeholder">
-                                    <dbp-auth-menu-button
-                                        data-testid="dbp-auth-menu-button"
-                                        subscribe="auth"
-                                        class="auth-button"
-                                        lang="${this.lang}"></dbp-auth-menu-button>
                                 </div>
                             </div>
                             <div class="hd1-right">
