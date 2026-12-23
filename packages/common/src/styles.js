@@ -2149,6 +2149,7 @@ export function getNativeModalDialogCSS() {
             width: 100%;
             height: var(--dbp-modal-content-slot-height, auto);
             min-height: var(--dbp-modal-content-slot-min-height, 0);
+            flex-shrink: 0;
         }
 
         ::slotted([slot='content']) {
@@ -2160,6 +2161,7 @@ export function getNativeModalDialogCSS() {
 
         .modal-footer {
             height: var(--dbp-modal-footer-height);
+            flex-shrink: 0;
         }
 
         .header-top {
