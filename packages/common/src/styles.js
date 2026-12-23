@@ -1889,6 +1889,13 @@ export function getNativeModalDialogCSS() {
             --dbp-modal-overflow: hidden;
         }
 
+        :host(:not([info-panel])) .modal-container {
+            max-height: calc(
+                var(--dbp-modal-max-height, 90vh) - var(--dbp-modal-padding-top, 15px) - 20px
+            );
+            min-height: 0;
+        }
+
         dialog:not([open]) {
             pointer-events: none;
             opacity: 0;
@@ -2130,7 +2137,7 @@ export function getNativeModalDialogCSS() {
             position: relative;
             overflow-y: var(--dbp-modal-content-overflow-y);
             max-height: 100%;
-            min-height: var(--dbp-modal-content-min-height, 100%);
+            min-height: var(--dbp-modal-content-min-height, 0);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
