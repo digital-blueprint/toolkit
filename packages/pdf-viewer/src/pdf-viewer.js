@@ -13,7 +13,7 @@ import {readBinaryFileContent} from './utils.js';
 
 /**
  * @typedef {typeof import('pdfjs-dist/legacy/build/pdf.mjs')} PdfJs
- * @typedef {import('pdfjs-dist/types/src/display/api').DocumentInitParameters} PdfDocumentInitParameters
+ * @typedef {import('pdfjs-dist/types/src/display/api').DocumentInitParameters & {isEvalSupported?: boolean}} PdfDocumentInitParameters
  * @typedef {import('pdfjs-dist/legacy/build/pdf.mjs').PDFDocumentLoadingTask} PdfDocumentLoadingTask
  * @typedef {import('pdfjs-dist/legacy/build/pdf.mjs').PDFDocumentProxy} PdfDocumentProxy
  * @typedef {import('pdfjs-dist/legacy/build/pdf.mjs').TextLayer} PdfTextLayer
@@ -48,9 +48,8 @@ export async function importPdfJs() {
 /**
  * Loads a PDF document using PDF.js with default configuration options.
  *
- * This sets various default options for loading the PDF document, such as the
- * cmap URL and cmap packed setting, as well as disabling eval for security
- * reasons unless explicitly enabled.
+ * This sets default URLs for the bundled CMaps and WebAssembly files.
+ * It also disables eval by default in older PDF.js versions that support the option.
  *
  * @param {PdfJs} pdfjs - The PDF.js library instance.
  * @param {PdfDocumentInitParameters} [src] - The source configuration object for the PDF document.
@@ -65,7 +64,7 @@ export function getPdfJsDocument(pdfjs, src = {}) {
     let wasm = commonUtils.getAssetURL(pkgName, 'pdfjs/wasm/');
     if (src.wasmUrl === undefined) src.wasmUrl = wasm;
 
-    // Disable eval by default for security reasons, unless explicitly enabled
+    // Keep eval disabled by default for older PDF.js versions that still accept this option.
     if (src.isEvalSupported === undefined) src.isEvalSupported = false;
 
     return pdfjs.getDocument(src);

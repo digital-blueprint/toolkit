@@ -17,7 +17,7 @@
         },
         {
             "matchPackageNames": ["pdfjs-dist"],
-            "allowedVersions": "<=5.4.530"
+            "allowedVersions": "<=5.7.284"
         },
         {
             "matchPackageNames": ["jquery"],

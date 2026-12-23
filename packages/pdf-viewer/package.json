@@ -62,7 +62,7 @@
     "dependencies": {
         "@dbp-toolkit/common": "^0.3.19",
         "lit": "^3.0.0",
-        "pdfjs-dist": "^5.0 <=5.4.530"
+        "pdfjs-dist": "^5.0 <=5.7.284"
     },
     "scripts": {
         "clean": "rm dist/*",
